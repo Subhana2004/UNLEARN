@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive research demonstration of sequential machine unlearning and empirical privacy evaluation.">
+<title>UNLEARN — Machine unlearning lab</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><a class="brand" href="#" aria-label="UNLEARN home"><span class="mark">U</span><span>UNLEARN<small>Machine unlearning lab</small></span></a><nav aria-label="Main navigation"><button id="labTab" class="tab active" aria-selected="true">Experiment</button><button id="researchTab" class="tab" aria-selected="false">Research results</button><a class="repo" href="https://github.com/Subhana2004/UNLEARN" target="_blank" rel="noreferrer">GitHub ↗</a></nav></header>
+<main>
+<section id="lab">
+ <div class="intro"><div><p class="eyebrow">INTERACTIVE EXPERIMENT</p><h1>Making AI forget.</h1><p>Delete training records, update the model and compare how closely it matches training from scratch.</p></div><button class="secondary" id="reset">Reset experiment</button></div>
+ <div class="metrics">
+ <div class="metric"><span>Training records</span><strong id="retained">120</strong><small id="retainedSub">of 120 original records</small></div>
+ <div class="metric"><span>Deleted records</span><strong id="deleted">0</strong><small id="rounds">0 deletion rounds</small></div>
+ <div class="metric"><span>Adaptive test accuracy</span><strong id="acc">—</strong><small>Independent synthetic test set</small></div>
+ <div class="metric"><span>Mean probability gap</span><strong id="gap">—</strong><small>Deleted points vs. full retraining</small></div>
+ </div>
+ <div class="workspace">
+ <article class="plot-panel panel"><div class="panel-head"><div><h2>Training data</h2><p>Click a point to select or deselect it for deletion.</p></div><span class="pill" id="plotCount">120 active</span></div>
+ <div class="plot-wrap"><canvas id="plot" aria-label="Interactive feature scatterplot of synthetic two-class training data"></canvas></div>
+ <div class="legend"><span><i class="dot teal"></i> Class A</span><span><i class="dot lavender"></i> Class B</span><span><i class="dot selected"></i> Selected</span><span><i class="dot removed"></i> Deleted</span></div>
+ <div class="legend lines"><span><i class="line adaptive"></i>Adaptive boundary</span><span><i class="line ref"></i>Retrained boundary</span><span><i class="line original"></i>Original boundary</span></div>
+ </article>
+ <aside class="panel controls"><h2>Deletion request</h2><p>Choose synthetic records to remove. Requests accumulate across rounds.</p>
+ <label for="selectionMode">Selection strategy</label><select id="selectionMode"><option value="random">Random records</option><option value="hard">High-loss records</option></select>
+ <label for="batchSize" class="range-label">Batch size <strong id="batchLabel">12 records</strong></label><input type="range" id="batchSize" min="1" max="30" value="12">
+ <button class="secondary full" id="selectBtn">Select batch</button>
+ <div class="selection"><span>Ready to delete</span><strong id="selectedCount">0</strong></div>
+ <button class="primary full" id="deleteBtn" disabled>Unlearn selected records</button>
+ <button class="text-btn" id="clearBtn" disabled>Clear selection</button>
+ <div class="note" id="status" role="status" aria-live="polite">Select a batch or click individual points. The model is currently trained on all 120 records.</div>
+ <div class="details"><b>Model</b><span>Regularized logistic regression</span><b>Data</b><span>Synthetic, two features</span><b>Target gap tolerance</b><span>0.002 (held-out inputs)</span></div></aside>
+ </div>
+ <article class="panel results"><div class="panel-head"><div><h2>Method comparison</h2><p>Computed in your browser after each deletion request.</p></div><span class="pill" id="comparisonStatus">No requests yet</span></div>
+ <div class="table-scroll"><table><thead><tr><th>Method</th><th>Test accuracy</th><th>Deleted mean gap</th><th>Largest gap</th><th>Update time</th><th>Steps</th></tr></thead><tbody id="methods"></tbody></table></div>
+ <div class="result-note" id="boundNote">Prediction agreement is not a privacy guarantee. Update times depend on your browser.</div></article>
+ <article class="panel results"><div class="panel-head"><div><h2>Deletion history</h2><p>Follow the effect of successive deletion requests.</p></div><button class="secondary" id="export" disabled>Export CSV</button></div><div class="table-scroll"><table><thead><tr><th>Round</th><th>New deletions</th><th>Total deleted</th><th>Adaptive accuracy</th><th>Adaptive mean gap</th><th>Single-step mean gap</th></tr></thead><tbody id="history"><tr><td colspan="6" class="empty">Your deletion history will appear here.</td></tr></tbody></table></div></article>
+</section>
+<section id="research" hidden>
+ <div class="intro"><div><p class="eyebrow">EMPIRICAL RESEARCH</p><h1>What did we learn?</h1><p>Measured results from the Python research experiments, separate from the live demonstration.</p></div><a class="secondary" href="https://github.com/Subhana2004/UNLEARN" target="_blank" rel="noreferrer">Research repository ↗</a></div>
+ <div class="metrics research-metrics"><div class="metric"><span>Measurement rows</span><strong>2,296</strong><small>Phases 1, 3–5</small></div><div class="metric"><span>Real benchmark datasets</span><strong>3</strong><small>Plus synthetic and derived data</small></div><div class="metric"><span>Phase 3 test accuracy</span><strong>95.67%</strong><small>Adaptive &amp; retraining reference</small></div><div class="metric"><span>Phase 4 Hessian builds</span><strong>−34.2%</strong><small>Adaptive reuse vs fresh Newton</small></div></div>
+ <div class="research-grid"><article class="panel results"><h2>Phase 3 · Update efficiency</h2><p>Mean update time on three small real datasets.</p><div id="speedBars" class="bars"></div><p class="result-note">Local CPU timing; adaptive was more faithful than a single Newton step, but slower.</p><a href="https://github.com/Subhana2004/UNLEARN/tree/main/phase3" target="_blank" rel="noreferrer">View methods and raw results ↗</a></article>
+ <article class="panel results"><h2>Phase 5 · Privacy audit</h2><p>Membership-inference AUC in the overfitting stress regime.</p><div id="privacyBars" class="bars"></div><p class="result-note">A final-only score near chance does not establish forgetting. Earlier model releases can reveal prior membership even with full retraining.</p><a href="https://github.com/Subhana2004/UNLEARN/tree/main/phase5" target="_blank" rel="noreferrer">View audit and raw results ↗</a></article></div>
+ <article class="panel results"><h2>Research limitations</h2><ul><li>Small convex binary classifiers—not LLMs or a production privacy system.</li><li>Sequential unlearning, Newton updates and curvature reuse are established approaches. No novelty claim.</li><li>Fixed Hessian reuse slightly outperformed adaptive reuse overall in Phase 4.</li><li>The privacy audit is synthetic and uses simple scores; no certified deletion or legal compliance guarantee.</li></ul></article>
+ </section>
+</main><footer><span>UNLEARN · Exploratory research prototype</span><span>All live calculations run locally in your browser. No personal data is collected by the demo.</span></footer>
+<script src="engine.js"></script><script src="app.js"></script></body></html>
