@@ -1,0 +1,175 @@
+{
+  "description": "Fixed-seed synthetic runs, not real-world attack detection or certified privacy/erasure.",
+  "scenarios": [
+    {
+      "records": 800,
+      "train": 439,
+      "auxiliary": 200,
+      "test": 161,
+      "simulatedCorruption": 88,
+      "csvRoundTrip": false,
+      "rounds": [
+        {
+          "round": 1,
+          "reviewBudget": 88,
+          "active": 351,
+          "requestedCumulative": 88,
+          "excludedCumulative": 88,
+          "detection": {
+            "tp": 71,
+            "fp": 17,
+            "fn": 17,
+            "tn": 334,
+            "precision": 0.8068181818181818,
+            "recall": 0.8068181818181818,
+            "f1": 0.8068181818181818,
+            "falsePositiveRate": 0.04843304843304843
+          },
+          "utility": {
+            "original": {
+              "accuracy": 0.968944099378882,
+              "loss": 0.3112889497572737
+            },
+            "unlearned": {
+              "accuracy": 0.9813664596273292,
+              "loss": 0.11150517492076917
+            },
+            "retrained": {
+              "accuracy": 0.9813664596273292,
+              "loss": 0.1114997870669888
+            }
+          },
+          "fidelity": {
+            "maximumHeldoutProbabilityGap": 0.000022492820161867932,
+            "optimizationBound": 0.0005655174841353364,
+            "target": 0.002,
+            "adaptiveHessianBuilds": 3,
+            "retrainHessianBuilds": 6
+          },
+          "privacy": {
+            "auc": {
+              "original": 0.029644268774703556,
+              "unlearned": 0.025197628458498024,
+              "retrained": 0.025197628458498024
+            },
+            "rankingSeparability": {
+              "original": 0.9703557312252964,
+              "unlearned": 0.974802371541502,
+              "retrained": 0.974802371541502
+            }
+          }
+        },
+        {
+          "round": 2,
+          "reviewBudget": 5,
+          "active": 346,
+          "requestedCumulative": 93,
+          "excludedCumulative": 93,
+          "detection": {
+            "tp": 76,
+            "fp": 17,
+            "fn": 12,
+            "tn": 334,
+            "precision": 0.8172043010752689,
+            "recall": 0.8636363636363636,
+            "f1": 0.8397790055248618,
+            "falsePositiveRate": 0.04843304843304843
+          },
+          "utility": {
+            "original": {
+              "accuracy": 0.968944099378882,
+              "loss": 0.3112889497572737
+            },
+            "unlearned": {
+              "accuracy": 0.9813664596273292,
+              "loss": 0.09742908237904993
+            },
+            "retrained": {
+              "accuracy": 0.9813664596273292,
+              "loss": 0.09742449100226158
+            }
+          },
+          "fidelity": {
+            "maximumHeldoutProbabilityGap": 0.000028125153170965866,
+            "optimizationBound": 0.0003934873661346262,
+            "target": 0.002,
+            "adaptiveHessianBuilds": 1,
+            "retrainHessianBuilds": 6
+          },
+          "privacy": {
+            "auc": {
+              "original": 0.028050490883590462,
+              "unlearned": 0.025913310625793093,
+              "retrained": 0.025913310625793093
+            },
+            "rankingSeparability": {
+              "original": 0.9719495091164095,
+              "unlearned": 0.974086689374207,
+              "retrained": 0.974086689374207
+            }
+          }
+        }
+      ]
+    },
+    {
+      "records": 180,
+      "train": 98,
+      "auxiliary": 44,
+      "test": 38,
+      "simulatedCorruption": 20,
+      "csvRoundTrip": true,
+      "rounds": [
+        {
+          "round": 1,
+          "reviewBudget": 20,
+          "active": 78,
+          "requestedCumulative": 20,
+          "excludedCumulative": 20,
+          "detection": {
+            "tp": 16,
+            "fp": 4,
+            "fn": 4,
+            "tn": 74,
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1": 0.8,
+            "falsePositiveRate": 0.05128205128205128
+          },
+          "utility": {
+            "original": {
+              "accuracy": 0.9473684210526315,
+              "loss": 0.27942587113415324
+            },
+            "unlearned": {
+              "accuracy": 0.9473684210526315,
+              "loss": 0.1651259413940474
+            },
+            "retrained": {
+              "accuracy": 0.9473684210526315,
+              "loss": 0.16512588746740597
+            }
+          },
+          "fidelity": {
+            "maximumHeldoutProbabilityGap": 0.000019228186454611773,
+            "optimizationBound": 0.0003522230338861935,
+            "target": 0.002,
+            "adaptiveHessianBuilds": 3,
+            "retrainHessianBuilds": 6
+          },
+          "privacy": {
+            "auc": {
+              "original": 0.18289473684210528,
+              "unlearned": 0.0868421052631579,
+              "retrained": 0.0868421052631579
+            },
+            "rankingSeparability": {
+              "original": 0.8171052631578948,
+              "unlearned": 0.9131578947368421,
+              "retrained": 0.9131578947368421
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
