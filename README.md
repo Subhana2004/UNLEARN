@@ -1,10 +1,12 @@
 # UNLEARN — Making AI Forget Information
 
-A research prototype exploring **sequential machine unlearning and empirical verification of retraining fidelity**.
+A research prototype exploring **AI security, machine unlearning, model recovery and empirical privacy verification**.
+
+**[Live interactive security lab](https://unlearn-machine-unlearning.vercel.app/)** · [Phase 7 evaluation and raw results](phase7/README.md)
 
 ## Research question
 
-Can a residual-triggered adaptive update preserve prediction fidelity to full retraining through repeated deletion requests while reducing model-update time?
+Can a residual-triggered adaptive update preserve prediction fidelity to full retraining through repeated deletion requests while reducing model-update time? Can model-derived threat ranking identify potentially corrupted records and support targeted model recovery, and what membership leakage remains afterward?
 
 ## Research progress
 
@@ -14,7 +16,8 @@ Can a residual-triggered adaptive update preserve prediction fidelity to full re
 - [Phase 4](phase4/README.md): curvature reuse benchmark; 800 measurements across three datasets and a derived higher-dimensional variant. Adaptive reuse reduced mean Hessian builds by 34% versus fresh Newton, but did not outperform fixed reuse overall.
 - [Phase 5](phase5/README.md): controlled synthetic membership audit, 800 held-out measurements. Final-only loss scores were near chance after retraining and adaptive reuse; comparing original and final predictions exposed prior membership even after full retraining.
 - [Phase 6](demo/README.md): interactive browser-based synthetic unlearning lab. Select and delete records; compare fresh retraining, single-step and adaptive updates, inspect research results, and export a deletion history.
-- Phase 7 (planned): research manuscript.
+- [Phase 7](phase7/README.md): custom numeric CSV training, model-based poisoning assessment, sequential model repair, record exclusion audit, and learned membership inference using eight shadow models.
+- Next: real cybersecurity benchmarks, neural network/backdoor evaluation and stronger privacy testing.
 
 ### Phase 3 benchmark
 
@@ -26,6 +29,21 @@ Can a residual-triggered adaptive update preserve prediction fidelity to full re
 | Adaptive update | 95.67% | 1.993 ms | 0.000001168 |
 
 Measured on small binary logistic classifiers. Adaptive updates averaged approximately 4.66× faster than scratch retraining and 4.12× faster than warm-start in this run. These are local empirical results; no general speed or privacy guarantee is implied.
+
+## AI security workbench — measured results
+
+| Metric | 800-row synthetic dataset (2 rounds) | 180-row synthetic CSV (1 round) |
+|---|---:|---:|
+| Precision | 81.72% | 80.00% |
+| Recall | 86.36% | 80.00% |
+| F1 | 83.98% | 80.00% |
+| False positives | 17 | 4 |
+| Requested records excluded | 93/93 | 20/20 |
+| Maximum held-out probability gap vs fresh retrain | 2.81e-5 | 1.92e-5 |
+| Test log loss (before → after) | 0.3113 → 0.0974 | 0.2794 → 0.1651 |
+| Learned membership AUC after unlearning | 0.0259 | 0.0868 |
+
+The low AUCs indicate strong reverse-rank separability, not successful privacy protection; corrupted labels and selected deletion groups confound this test. These fixed-seed synthetic runs are not evidence of general defense efficacy. Removal means exclusion from the active training set, not permanent erasure. See [Phase 7](phase7/README.md) for details.
 
 ## Run the interactive demo
 
@@ -43,6 +61,14 @@ python phase1/experiment.py --output phase1/results.csv
 python phase3/benchmark.py --output phase3/benchmark.csv
 python phase4/curvature_benchmark.py --output phase4/curvature.csv
 python phase5/privacy_audit.py --output phase5/audit.csv --summary phase5/summary.csv
+```
+
+For the browser workbench (Node.js, no dependencies):
+
+```bash
+node tests/security-audit.test.cjs
+node tests/security-lab.test.cjs
+node phase7/evaluate.cjs
 ```
 
 The checked-in CSVs contain the measured results of the original runs. Timing will vary across machines.
