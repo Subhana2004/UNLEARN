@@ -50,6 +50,7 @@ function update(){
    $('boundNote').textContent='Prediction agreement is not a privacy guarantee. Update times depend on your browser.';
  }
  $('history').innerHTML=history.length?history.map(r=>'<tr><td>'+r.round+'</td><td>'+r.new+'</td><td>'+r.total+'</td><td>'+fmt(r.accuracy)+'</td><td>'+gapfmt(r.adaptive)+'</td><td>'+gapfmt(r.one)+'</td></tr>').join(''):'<tr><td colspan="6" class="empty">Your deletion history will appear here.</td></tr>';
+ renderAudit();
  draw();
 }
 $('batchSize').addEventListener('input',()=>{$('batchLabel').textContent=$('batchSize').value+' records'});
@@ -84,8 +85,44 @@ $('export').addEventListener('click',()=>{
  if(!history.length)return;const csv=['round,new_deletions,total_deleted,adaptive_test_accuracy,adaptive_deleted_mae,single_step_deleted_mae',...history.map(r=>[r.round,r.new,r.total,r.accuracy,r.adaptive,r.one].join(','))].join('\n');
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'})),a=document.createElement('a');a.href=url;a.download='unlearn-experiment.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
-function tab(research){$('lab').hidden=research;$('research').hidden=!research;$('labTab').classList.toggle('active',!research);$('researchTab').classList.toggle('active',research);$('labTab').setAttribute('aria-selected',String(!research));$('researchTab').setAttribute('aria-selected',String(research));if(!research)requestAnimationFrame(draw)}
-$('labTab').addEventListener('click',()=>tab(false));$('researchTab').addEventListener('click',()=>tab(true));
+function tab(view){for(const [section,button] of [['lab','labTab'],['security','auditTab'],['research','researchTab']]){const on=section===view;$(section).hidden=!on;$(button).classList.toggle('active',on);$(button).setAttribute('aria-selected',String(on))}if(view==='lab')requestAnimationFrame(draw);if(view==='security')renderAudit()}
+$('labTab').addEventListener('click',()=>tab('lab'));$('auditTab').addEventListener('click',()=>tab('security'));$('researchTab').addEventListener('click',()=>tab('research'));$('verifyShortcut').addEventListener('click',()=>tab('security'));
+function renderAudit(){
+ if(!data)return;
+ const v=U.verifyDeletion(data.train,active,removed),activeIds=new Set(active.map(p=>p.id));
+ $('auditAbsent').textContent=removed.length?v.absent+' / '+v.requested:'No request';
+ $('auditIntegrity').textContent=v.passed?'Pass':'Check failed';
+ $('auditIntegrity').className=v.passed?'audit-good':'audit-warn';
+ $('auditFidelity').textContent=last?gapfmt(last.gap.adaptive.max):'—';
+ $('auditFidelity').className=last?(last.gap.adaptive.max<=U.TOL?'audit-good':'audit-warn'):'';
+ $('auditRows').innerHTML=removed.length?removed.map(p=>{const a=U.prob(original,p),b=U.prob(prior.adaptive,p),c=U.prob(reference,p),g=Math.abs(b-c);return '<tr><td>#'+p.id+'</td><td class="'+(activeIds.has(p.id)?'audit-warn':'audit-good')+'">'+(activeIds.has(p.id)?'Present':'Absent')+'</td><td>Retained</td><td>'+fmt(a)+'</td><td>'+fmt(b)+'</td><td>'+fmt(c)+'</td><td>'+gapfmt(g)+'</td></tr>'}).join(''):'<tr><td colspan="7" class="empty">Delete records in the Experiment tab first.</td></tr>';
+ $('auditDetail').textContent=removed.length?'Checked '+v.requested+' requested IDs; '+v.overlap.length+' still in active training, '+v.missing.length+' missing from both partitions, '+v.unknown.length+' unknown IDs. Original and audit copies remain available. '+(last.gap.adaptive.max<=U.TOL?'Observed removed-point discrepancy within 0.002.':'Observed removed-point discrepancy exceeds 0.002.'):'No deletion requests yet.';
+ $('auditExport').disabled=!removed.length;
+ if(removed.length){const a=U.auditPrivacy(original,prior.adaptive,reference,removed,data.test);
+ bars('livePrivacy',[['Original · final only',a.original,a.original.toFixed(3),true],['Unlearned · final only',a.final,a.final.toFixed(3),false],['Retrained · final only',a.reference,a.reference.toFixed(3),true],['Unlearned · two releases',a.history,a.history.toFixed(3),false],['Retrained · two releases',a.referenceHistory,a.referenceHistory.toFixed(3),true]],1);
+ }else $('livePrivacy').innerHTML='<p>Complete a deletion request to compute scores.</p>';
+ lookupRecord();
+}
+function lookupRecord(){
+ if(!data)return;const id=Number($('recordId').value),rec=data.train.find(p=>p.id===id);
+ if(!rec){$('lookupResult').textContent='No such synthetic training record. Enter a whole number from 1 to 120.';return}
+ const training=active.some(p=>p.id===id),audit=removed.some(p=>p.id===id);
+ $('lookupResult').textContent='Record #'+id+' — active training set: '+(training?'PRESENT':'ABSENT')+'; removed audit copy: '+(audit?'PRESENT':'ABSENT')+'; original dataset copy: PRESENT. '+(audit?'Excluded from training, not permanently erased.':'No completed deletion for this record.');
+}
+$('lookupBtn').addEventListener('click',lookupRecord);$('recordId').addEventListener('keydown',e=>{if(e.key==='Enter')lookupRecord()});$('auditRefresh').addEventListener('click',renderAudit);
+$('auditExport').addEventListener('click',()=>{
+ if(!removed.length)return;
+ const payload={type:'synthetic-experiment-audit',warning:'Local self-reported check, not certified deletion or privacy. Original and audit records retained.',timestamp:new Date().toISOString(),round,partition:U.verifyDeletion(data.train,active,removed),records:removed.map(p=>({id:p.id,activeTraining:active.some(q=>q.id===p.id),auditCopy:true,originalCopy:true,probabilityGap:Math.abs(U.prob(prior.adaptive,p)-U.prob(reference,p))})),privacyScores:U.auditPrivacy(original,prior.adaptive,reference,removed,data.test)};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='unlearn-security-audit.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+$('corruptionRate').addEventListener('input',()=>{$('corruptionLabel').textContent=$('corruptionRate').value+'%'});
+$('runRecovery').addEventListener('click',()=>{
+ try{const r=U.recoveryExperiment(Number($('corruptionRate').value));
+ $('recoveryMetrics').innerHTML=[['Corrupted records',r.bad+' / '+r.total,'Known synthetic IDs'],['Excluded from training',r.audit.absent+' / '+r.bad,'Training set verified'],['Recovery vs retraining',gapfmt(r.heldoutGap.max),'Maximum held-out probability gap'],['Integrity',r.audit.passed?'Pass':'Fail','Record partition check']].map(([l,v,n])=>'<div class="metric"><span>'+l+'</span><strong>'+v+'</strong><small>'+n+'</small></div>').join('');
+ $('recoveryChartTitle').hidden=false;const l=r.logLoss;bars('recoveryBars',[['Clean original',l.clean,l.clean.toFixed(4),true],['Corrupted model',l.compromised,l.compromised.toFixed(4),true],['Adaptive recovery',l.recovered,l.recovered.toFixed(4),false],['Clean retained retrain',l.reference,l.reference.toFixed(4),true]],Math.max(l.clean,l.compromised,l.recovered,l.reference)*1.1);
+ $('recoveryNote').textContent='Known corrupted IDs excluded: '+r.ids.join(', ')+'. Recovery changed test accuracy by '+((r.accuracy.recovered-r.accuracy.compromised)*100).toFixed(2)+' percentage points; test log loss changed from '+l.compromised.toFixed(4)+' to '+l.recovered.toFixed(4)+'. Retraining reference excludes the same records. The experiment uses known IDs, not an automatic poisoning detector.';
+ }catch(e){$('recoveryNote').textContent='Recovery experiment could not complete.';console.error(e)}
+});
 function bars(id,items,max){$(id).innerHTML=items.map(([label,v,s,alt])=>'<div class="bar-row"><span>'+label+'</span><div class="bar-track"><div class="bar-fill '+(alt?'alt':'')+'" style="width:'+Math.min(100,v/max*100)+'%"></div></div><strong class="bar-value">'+s+'</strong></div>').join('')}
 bars('speedBars',[['Full retraining',9.286,'9.29 ms',true],['Warm-start',8.215,'8.22 ms',true],['Single Newton',.779,'0.78 ms',true],['Adaptive',1.993,'1.99 ms',false]],10);
 bars('privacyBars',[['Unchanged',.6734,'0.673',true],['Retrain · final only',.5048,'0.505',true],['Adaptive · final only',.5048,'0.505',false],['Adaptive · two releases',.7209,'0.721',false]],1);

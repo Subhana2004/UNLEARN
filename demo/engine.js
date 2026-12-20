@@ -49,6 +49,46 @@ function unlearn(retain,removed,test,prior){
  accuracy:{reference:accuracy(ref.w,test),one:accuracy(one.w,test),adaptive:accuracy(adaptive.w,test)},
  gap:{one:gap(one.w,ref.w,removed),adaptive:gap(adaptive.w,ref.w,removed)}};
 }
-root.Unlearn={generate,optimize,unlearn,prob,accuracy,gap,loss,rng,TOL};
+// Audits operate on synthetic records only. A before/after score is exploratory,
+// not calibrated membership inference, and must never certify privacy.
+function auc(positive,negative){
+ if(!positive.length||!negative.length)return null;
+ let wins=0;for(const a of positive)for(const b of negative)wins+=a>b?1:a===b?.5:0;
+ return wins/(positive.length*negative.length);
+}
+function verifyDeletion(original,active,removed){
+ const o=new Set(original.map(p=>p.id)),a=new Set(active.map(p=>p.id)),r=new Set(removed.map(p=>p.id));
+ const missing=original.filter(p=>!a.has(p.id)&&!r.has(p.id)).map(p=>p.id);
+ const overlap=removed.filter(p=>a.has(p.id)).map(p=>p.id);
+ const unknown=[...a,...r].filter(id=>!o.has(id));
+ const duplicates=original.length!==o.size||active.length!==a.size||removed.length!==r.size;
+ return {requested:removed.length,absent:removed.filter(p=>!a.has(p.id)).length,overlap,missing,unknown,duplicates,
+ passed:!overlap.length&&!missing.length&&!unknown.length&&!duplicates&&a.size+r.size===o.size};
+}
+function auditPrivacy(originalW,finalW,referenceW,removed,never){
+ const score=(w,rows)=>rows.map(p=>-loss(w,p));
+ const change=(w,rows)=>rows.map(p=>loss(w,p)-loss(originalW,p));
+ return {original:auc(score(originalW,removed),score(originalW,never)),final:auc(score(finalW,removed),score(finalW,never)),
+ reference:auc(score(referenceW,removed),score(referenceW,never)),
+ history:auc(change(finalW,removed),change(finalW,never)),referenceHistory:auc(change(referenceW,removed),change(referenceW,never))};
+}
+function recoveryExperiment(percent){
+ // Random synthetic label corruption with ground-truth IDs. Not automatic detection.
+ if(!Number.isFinite(percent)||percent<5||percent>30)throw Error('Invalid corruption rate');
+ const data=generate(93,600,1800),r=rng(667),shuffled=data.train.slice();
+ for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]}
+ const count=Math.round(data.train.length*percent/100),ids=new Set(shuffled.slice(0,count).map(p=>p.id));
+ const corrupted=data.train.map(p=>ids.has(p.id)?{...p,label:1-p.label}:p);
+ const bad=corrupted.filter(p=>ids.has(p.id)),retained=corrupted.filter(p=>!ids.has(p.id));
+ const clean=optimize(data.train), compromised=optimize(corrupted);
+ const recovered=unlearn(retained,bad,data.test,{one:compromised.w,adaptive:compromised.w});
+ return {total:corrupted.length,bad:bad.length,retained:retained.length,ids:[...ids].sort((a,b)=>a-b),
+ audit:verifyDeletion(corrupted,retained,bad),
+ accuracy:{clean:accuracy(clean.w,data.test),compromised:accuracy(compromised.w,data.test),recovered:recovered.accuracy.adaptive,reference:recovered.accuracy.reference},
+ logLoss:Object.fromEntries(Object.entries({clean:clean.w,compromised:compromised.w,recovered:recovered.adaptive.w,reference:recovered.reference.w}).map(([k,w])=>[k,data.test.reduce((sum,p)=>sum+loss(w,p),0)/data.test.length])),
+ heldoutGap:gap(recovered.adaptive.w,recovered.reference.w,data.test),removedGap:recovered.gap.adaptive,bound:recovered.bound,
+ time:{adaptive:recovered.adaptive.ms,retrain:recovered.reference.ms}};
+}
+root.Unlearn={generate,optimize,unlearn,prob,accuracy,gap,loss,rng,TOL,verifyDeletion,auditPrivacy,recoveryExperiment,auc};
 if(typeof module!=='undefined')module.exports=root.Unlearn;
 })(typeof globalThis!=='undefined'?globalThis:this);
