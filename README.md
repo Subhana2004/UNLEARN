@@ -12,7 +12,8 @@ Can a residual-triggered adaptive update preserve prediction fidelity to full re
 - Phase 2: preliminary literature review; Newton updates, residual-triggered retraining and sequential unlearning are established research areas.
 - [Phase 3](phase3/README.md): three real benchmark datasets, five methods, 120 paired deletion states and 600 measurements.
 - [Phase 4](phase4/README.md): curvature reuse benchmark; 800 measurements across three datasets and a derived higher-dimensional variant. Adaptive reuse reduced mean Hessian builds by 34% versus fresh Newton, but did not outperform fixed reuse overall.
-- Phase 5 (planned): calibrated privacy audit and broader evaluation.
+- [Phase 5](phase5/README.md): controlled synthetic membership audit, 800 held-out measurements. Final-only loss scores were near chance after retraining and adaptive reuse; comparing original and final predictions exposed prior membership even after full retraining.
+- Phase 6 (planned): interactive research demonstration and reporting.
 
 ### Phase 3 benchmark
 
@@ -32,6 +33,7 @@ python -m pip install -r requirements.txt
 python phase1/experiment.py --output phase1/results.csv
 python phase3/benchmark.py --output phase3/benchmark.csv
 python phase4/curvature_benchmark.py --output phase4/curvature.csv
+python phase5/privacy_audit.py --output phase5/audit.csv --summary phase5/summary.csv
 ```
 
 The checked-in CSVs contain the measured results of the original runs. Timing will vary across machines.
