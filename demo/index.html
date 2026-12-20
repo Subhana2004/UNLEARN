@@ -3,7 +3,7 @@
 <meta name="description" content="An interactive research demonstration of sequential machine unlearning and empirical privacy evaluation.">
 <title>UNLEARN — Machine unlearning lab</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header class="top"><a class="brand" href="#" aria-label="UNLEARN home"><span class="mark">U</span><span>UNLEARN<small>Machine unlearning lab</small></span></a><nav aria-label="Main navigation"><button id="labTab" class="tab active" aria-selected="true">Experiment</button><button id="auditTab" class="tab" aria-selected="false">Security audit</button><button id="researchTab" class="tab" aria-selected="false">Research results</button><a class="repo" href="https://github.com/Subhana2004/UNLEARN" target="_blank" rel="noreferrer">GitHub ↗</a></nav></header>
+<header class="top"><a class="brand" href="#" aria-label="UNLEARN home"><span class="mark">U</span><span>UNLEARN<small>Machine unlearning lab</small></span></a><nav aria-label="Main navigation"><button id="labTab" class="tab active" aria-selected="true">Experiment</button><button id="workbenchTab" class="tab" aria-selected="false">AI security lab</button><button id="auditTab" class="tab" aria-selected="false">Security audit</button><button id="researchTab" class="tab" aria-selected="false">Research results</button><a class="repo" href="https://github.com/Subhana2004/UNLEARN" target="_blank" rel="noreferrer">GitHub ↗</a></nav></header>
 <main>
 <section id="lab">
  <div class="intro"><div><p class="eyebrow">INTERACTIVE EXPERIMENT</p><h1>Making AI forget.</h1><p>Delete training records, update the model and compare how closely it matches training from scratch.</p></div><div class="intro-actions"><button class="secondary" id="verifyShortcut">Verify deletion</button><button class="secondary" id="reset">Reset experiment</button></div></div>
@@ -34,6 +34,23 @@
  <div class="result-note" id="boundNote">Prediction agreement is not a privacy guarantee. Update times depend on your browser.</div></article>
  <article class="panel results"><div class="panel-head"><div><h2>Deletion history</h2><p>Follow the effect of successive deletion requests.</p></div><button class="secondary" id="export" disabled>Export CSV</button></div><div class="table-scroll"><table><thead><tr><th>Round</th><th>New deletions</th><th>Total deleted</th><th>Adaptive accuracy</th><th>Adaptive mean gap</th><th>Single-step mean gap</th></tr></thead><tbody id="history"><tr><td colspan="6" class="empty">Your deletion history will appear here.</td></tr></tbody></table></div></article>
 </section>
+<section id="workbench" hidden>
+ <div class="intro"><div><h1>AI security lab</h1><p>Train a binary classifier, investigate suspicious records, repair the model and evaluate membership leakage.</p></div></div>
+ <article class="panel results"><h2>Training dataset</h2><p>CSV: 100–2,500 rows, 1–20 numeric features, final column named label (0 or 1). Use public or synthetic data only. The file is processed in this browser, not uploaded to a server.</p>
+ <div class="lookup"><button class="secondary" id="wbSample">Load synthetic example</button><label for="wbFile">Choose CSV</label><input type="file" id="wbFile" accept=".csv,text/csv"><button class="secondary" id="wbClear">Clear session</button></div>
+ <div class="note" id="wbStatus" role="status">Load a dataset to begin. No dataset-quality analysis is performed.</div></article>
+ <div id="wbSession" hidden>
+ <div class="metrics recovery-metrics" id="wbMetrics"></div>
+ <article class="panel results"><h2>Controlled label corruption</h2><p>Optional sandbox: flip randomly selected training labels. The scorer never receives the simulated corruption IDs. This resets previous deletion rounds.</p>
+ <div class="lookup"><label for="wbPoison">Corruption percentage</label><input type="number" id="wbPoison" min="5" max="30" value="20"><button class="secondary" id="wbSim">Simulate corruption</button></div></article>
+ <article class="panel results"><div class="panel-head"><div><h2>Model-based threat assessment</h2><p>Five-fold out-of-sample models rank records by curvature-adjusted prediction gradient. High influence is a review signal, not proof of poisoning.</p></div><button class="primary" id="wbScan">Scan model</button></div>
+ <div class="lookup"><label for="wbBudget">Review budget (records)</label><input type="number" id="wbBudget" min="1" max="100" value="12"><button class="secondary" id="wbSelect" disabled>Select highest scores</button><label for="wbId">Record ID</label><input type="number" id="wbId" min="1" value="1"><button class="secondary" id="wbAdd">Toggle ID</button></div>
+ <div class="note" id="wbScanNote">Run a scan or manually select a training ID. You decide which records to remove.</div>
+ <div class="table-scroll audit-table"><table><thead><tr><th>Review</th><th>Record ID</th><th>Influence score</th><th>Cross-fit log loss</th></tr></thead><tbody id="wbScores"></tbody></table></div>
+ <div class="lookup"><button class="primary" id="wbRepair" disabled>Unlearn selected records</button><button class="secondary" id="wbDeselect">Clear selection</button><span id="wbSelected">0 selected</span></div></article>
+ <article class="panel results"><h2>Recovery and deletion verification</h2><p>Warm-start adaptive correction compared against an independent retrain on retained records; the test split is never used for fitting.</p><div id="wbRecovery" class="metrics recovery-metrics"></div><div class="note" id="wbAudit">No deletion requests. Original copies are retained for the experiment.</div><div class="lookup"><button class="secondary" id="wbReport" disabled>Export audit JSON</button></div></article>
+ <article class="panel results"><h2>Learned membership inference</h2><p>A logistic attack classifier is trained on predictions from eight shadow models using a separate auxiliary split. It tests previously included records against held-out records.</p><div class="metrics recovery-metrics" id="wbPrivacy"></div><div class="note" id="wbPrivacyNote">Complete a deletion request to evaluate the learned attack. AUC near 0.5 is chance ranking; values far below 0.5 also indicate separability if scores are reversed. Corrupted labels and selected removal groups confound this test. It is not proof of privacy.</div></article>
+ </div></section>
 <section id="security" hidden>
  <div class="intro"><div><h1>Security audit</h1><p>Verify data removal, compare the model with an independent retrain, and explore observable membership risk.</p></div><button class="secondary" id="auditRefresh">Re-run record checks</button></div>
  <div class="metrics audit-metrics">
@@ -60,4 +77,4 @@
  <article class="panel results"><h2>Research limitations</h2><ul><li>Small convex binary classifiers—not LLMs or a production privacy system.</li><li>Sequential unlearning, Newton updates and curvature reuse are established approaches. No novelty claim.</li><li>Fixed Hessian reuse slightly outperformed adaptive reuse overall in Phase 4.</li><li>The privacy audit is synthetic and uses simple scores; no certified deletion or legal compliance guarantee.</li></ul></article>
  </section>
 </main><footer><span>UNLEARN · Exploratory research prototype</span><span>All live calculations run locally in your browser. No personal data is collected by the demo.</span></footer>
-<script src="engine.js"></script><script src="app.js"></script></body></html>
+<script src="engine.js"></script><script src="app.js"></script><script src="security-lab.js"></script><script src="workbench.js"></script></body></html>
