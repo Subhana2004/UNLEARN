@@ -3,10 +3,10 @@
 <meta name="description" content="An interactive research demonstration of sequential machine unlearning and empirical privacy evaluation.">
 <title>UNLEARN — Machine unlearning lab</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header class="top"><a class="brand" href="#" aria-label="UNLEARN home"><span class="mark">U</span><span>UNLEARN<small>Machine unlearning lab</small></span></a><nav aria-label="Main navigation"><button id="labTab" class="tab active" aria-selected="true">Experiment</button><button id="researchTab" class="tab" aria-selected="false">Research results</button><a class="repo" href="https://github.com/Subhana2004/UNLEARN" target="_blank" rel="noreferrer">GitHub ↗</a></nav></header>
+<header class="top"><a class="brand" href="#" aria-label="UNLEARN home"><span class="mark">U</span><span>UNLEARN<small>Machine unlearning lab</small></span></a><nav aria-label="Main navigation"><button id="labTab" class="tab active" aria-selected="true">Experiment</button><button id="auditTab" class="tab" aria-selected="false">Security audit</button><button id="researchTab" class="tab" aria-selected="false">Research results</button><a class="repo" href="https://github.com/Subhana2004/UNLEARN" target="_blank" rel="noreferrer">GitHub ↗</a></nav></header>
 <main>
 <section id="lab">
- <div class="intro"><div><p class="eyebrow">INTERACTIVE EXPERIMENT</p><h1>Making AI forget.</h1><p>Delete training records, update the model and compare how closely it matches training from scratch.</p></div><button class="secondary" id="reset">Reset experiment</button></div>
+ <div class="intro"><div><p class="eyebrow">INTERACTIVE EXPERIMENT</p><h1>Making AI forget.</h1><p>Delete training records, update the model and compare how closely it matches training from scratch.</p></div><div class="intro-actions"><button class="secondary" id="verifyShortcut">Verify deletion</button><button class="secondary" id="reset">Reset experiment</button></div></div>
  <div class="metrics">
  <div class="metric"><span>Training records</span><strong id="retained">120</strong><small id="retainedSub">of 120 original records</small></div>
  <div class="metric"><span>Deleted records</span><strong id="deleted">0</strong><small id="rounds">0 deletion rounds</small></div>
@@ -33,6 +33,24 @@
  <div class="table-scroll"><table><thead><tr><th>Method</th><th>Test accuracy</th><th>Deleted mean gap</th><th>Largest gap</th><th>Update time</th><th>Steps</th></tr></thead><tbody id="methods"></tbody></table></div>
  <div class="result-note" id="boundNote">Prediction agreement is not a privacy guarantee. Update times depend on your browser.</div></article>
  <article class="panel results"><div class="panel-head"><div><h2>Deletion history</h2><p>Follow the effect of successive deletion requests.</p></div><button class="secondary" id="export" disabled>Export CSV</button></div><div class="table-scroll"><table><thead><tr><th>Round</th><th>New deletions</th><th>Total deleted</th><th>Adaptive accuracy</th><th>Adaptive mean gap</th><th>Single-step mean gap</th></tr></thead><tbody id="history"><tr><td colspan="6" class="empty">Your deletion history will appear here.</td></tr></tbody></table></div></article>
+</section>
+<section id="security" hidden>
+ <div class="intro"><div><h1>Security audit</h1><p>Verify data removal, compare the model with an independent retrain, and explore observable membership risk.</p></div><button class="secondary" id="auditRefresh">Re-run record checks</button></div>
+ <div class="metrics audit-metrics">
+ <div class="metric"><span>Training set exclusion</span><strong id="auditAbsent">—</strong><small>Removed IDs absent from active training</small></div>
+ <div class="metric"><span>Record partition integrity</span><strong id="auditIntegrity">—</strong><small>Duplicate, missing and overlapping IDs</small></div>
+ <div class="metric"><span>Model fidelity</span><strong id="auditFidelity">—</strong><small>Largest deleted-point probability gap</small></div>
+ <div class="metric"><span>Permanent erasure</span><strong class="warning-text">Not done</strong><small>Original and audit records are kept in memory</small></div>
+ </div>
+ <article class="panel results"><div class="panel-head"><div><h2>Record verification</h2><p>Inspect the training set membership of individual synthetic records. A record can be excluded from training but still exist in the audit copy.</p></div><button class="secondary" id="auditExport" disabled>Export audit JSON</button></div>
+ <div class="lookup"><label for="recordId">Record ID (1–120)</label><input id="recordId" type="number" min="1" max="120" value="1"><button class="primary" id="lookupBtn">Check record</button></div><div class="note" id="lookupResult" role="status">Enter an ID to inspect where the record exists.</div>
+ <div class="table-scroll audit-table"><table><thead><tr><th>Deleted ID</th><th>Training set</th><th>Audit copy</th><th>Original P(B)</th><th>Unlearned P(B)</th><th>Retrained P(B)</th><th>Absolute gap</th></tr></thead><tbody id="auditRows"><tr><td colspan="7" class="empty">Delete records in the Experiment tab first.</td></tr></tbody></table></div>
+ <div class="result-note" id="auditDetail">No deletion requests yet.</div></article>
+ <article class="panel results"><h2>Membership privacy check</h2><p>Compare previously included, now removed records with never-trained holdout records. AUC around 0.5 means this particular score is near chance; higher suggests a detectable ranking signal.</p><div class="bars" id="livePrivacy"><p>Complete a deletion request to compute scores.</p></div><div class="note">Exploratory only: small sample size and selected deletion groups can bias these scores. This is not an independently calibrated privacy guarantee. Earlier model releases may expose prior membership even after full retraining.</div></article>
+ <article class="panel results"><div class="panel-head"><div><h2>Corrupted training data recovery</h2><p>Separate controlled synthetic experiment: introduce random incorrect labels in 600 synthetic records, remove their known IDs, and compare model recovery.</p></div><span class="pill">Synthetic sandbox</span></div>
+ <div class="lookup"><label for="corruptionRate">Corrupted labels <strong id="corruptionLabel">20%</strong></label><input id="corruptionRate" type="range" min="5" max="30" step="5" value="20"><button class="primary" id="runRecovery">Run recovery</button></div>
+ <div class="metrics recovery-metrics" id="recoveryMetrics"><p>Run the experiment to compare results on 1,800 independent synthetic test records.</p></div>
+ <h3 id="recoveryChartTitle" hidden>Test log loss (lower is better)</h3><div class="bars" id="recoveryBars"></div><div class="note" id="recoveryNote">Known corrupted IDs are supplied by this simulation. It does not identify unknown malicious records or guarantee protection from real attacks.</div></article>
 </section>
 <section id="research" hidden>
  <div class="intro"><div><p class="eyebrow">EMPIRICAL RESEARCH</p><h1>What did we learn?</h1><p>Measured results from the Python research experiments, separate from the live demonstration.</p></div><a class="secondary" href="https://github.com/Subhana2004/UNLEARN" target="_blank" rel="noreferrer">Research repository ↗</a></div>
