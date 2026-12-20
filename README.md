@@ -13,7 +13,8 @@ Can a residual-triggered adaptive update preserve prediction fidelity to full re
 - [Phase 3](phase3/README.md): three real benchmark datasets, five methods, 120 paired deletion states and 600 measurements.
 - [Phase 4](phase4/README.md): curvature reuse benchmark; 800 measurements across three datasets and a derived higher-dimensional variant. Adaptive reuse reduced mean Hessian builds by 34% versus fresh Newton, but did not outperform fixed reuse overall.
 - [Phase 5](phase5/README.md): controlled synthetic membership audit, 800 held-out measurements. Final-only loss scores were near chance after retraining and adaptive reuse; comparing original and final predictions exposed prior membership even after full retraining.
-- Phase 6 (planned): interactive research demonstration and reporting.
+- [Phase 6](demo/README.md): interactive browser-based synthetic unlearning lab. Select and delete records; compare fresh retraining, single-step and adaptive updates, inspect research results, and export a deletion history.
+- Phase 7 (planned): research manuscript.
 
 ### Phase 3 benchmark
 
@@ -25,6 +26,14 @@ Can a residual-triggered adaptive update preserve prediction fidelity to full re
 | Adaptive update | 95.67% | 1.993 ms | 0.000001168 |
 
 Measured on small binary logistic classifiers. Adaptive updates averaged approximately 4.66× faster than scratch retraining and 4.12× faster than warm-start in this run. These are local empirical results; no general speed or privacy guarantee is implied.
+
+## Run the interactive demo
+
+```bash
+python -m http.server 8000 --directory demo
+```
+
+Open http://localhost:8000.
 
 ## Reproduce
 
