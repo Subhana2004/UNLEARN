@@ -85,8 +85,8 @@ $('export').addEventListener('click',()=>{
  if(!history.length)return;const csv=['round,new_deletions,total_deleted,adaptive_test_accuracy,adaptive_deleted_mae,single_step_deleted_mae',...history.map(r=>[r.round,r.new,r.total,r.accuracy,r.adaptive,r.one].join(','))].join('\n');
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'})),a=document.createElement('a');a.href=url;a.download='unlearn-experiment.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
-function tab(view){for(const [section,button] of [['lab','labTab'],['security','auditTab'],['research','researchTab']]){const on=section===view;$(section).hidden=!on;$(button).classList.toggle('active',on);$(button).setAttribute('aria-selected',String(on))}if(view==='lab')requestAnimationFrame(draw);if(view==='security')renderAudit()}
-$('labTab').addEventListener('click',()=>tab('lab'));$('auditTab').addEventListener('click',()=>tab('security'));$('researchTab').addEventListener('click',()=>tab('research'));$('verifyShortcut').addEventListener('click',()=>tab('security'));
+function tab(view){for(const [section,button] of [['lab','labTab'],['workbench','workbenchTab'],['security','auditTab'],['research','researchTab']]){const on=section===view;$(section).hidden=!on;$(button).classList.toggle('active',on);$(button).setAttribute('aria-selected',String(on))}if(view==='lab')requestAnimationFrame(draw);if(view==='security')renderAudit()}
+$('workbenchTab').addEventListener('click',()=>tab('workbench'));$('labTab').addEventListener('click',()=>tab('lab'));$('auditTab').addEventListener('click',()=>tab('security'));$('researchTab').addEventListener('click',()=>tab('research'));$('verifyShortcut').addEventListener('click',()=>tab('security'));
 function renderAudit(){
  if(!data)return;
  const v=U.verifyDeletion(data.train,active,removed),activeIds=new Set(active.map(p=>p.id));
