@@ -1,0 +1,44 @@
+# UNLEARN — Making AI Forget Information
+
+A research prototype exploring **sequential machine unlearning and empirical verification of retraining fidelity**.
+
+## Research question
+
+Can a residual-triggered adaptive update preserve prediction fidelity to full retraining through repeated deletion requests while reducing model-update time?
+
+## Research progress
+
+- [Phase 1](phase1/README.md): synthetic classification pilot, 96 measurements.
+- Phase 2: preliminary literature review; Newton updates, residual-triggered retraining and sequential unlearning are established research areas.
+- [Phase 3](phase3/README.md): three real benchmark datasets, five methods, 120 paired deletion states and 600 measurements.
+- Phase 4 (planned): stronger method comparison, larger models and privacy auditing.
+
+### Phase 3 benchmark
+
+| Method | Mean test accuracy | Mean update time | Mean removed prediction MAE vs retraining |
+|---|---:|---:|---:|
+| Full retraining | 95.67% | 9.286 ms | 0 |
+| Warm-start retraining | 95.67% | 8.215 ms | 0.00000001573 |
+| Single Newton | 95.63% | 0.779 ms | 0.004376833 |
+| Adaptive update | 95.67% | 1.993 ms | 0.000001168 |
+
+Measured on small binary logistic classifiers. Adaptive updates averaged approximately 4.66× faster than scratch retraining and 4.12× faster than warm-start in this run. These are local empirical results; no general speed or privacy guarantee is implied.
+
+## Reproduce
+
+```bash
+python -m pip install -r requirements.txt
+python phase1/experiment.py --output phase1/results.csv
+python phase3/benchmark.py --output phase3/benchmark.csv
+```
+
+The checked-in CSVs contain the measured results of the original runs. Timing will vary across machines.
+
+## Related research
+
+- Guo et al., [Certified Data Removal from Machine Learning Models](https://proceedings.mlr.press/v119/guo20c.html), ICML 2020.
+- Neel et al., [Descent-to-Delete](https://proceedings.mlr.press/v132/neel21a.html), ALT 2021.
+- Shi et al., [MUSE](https://arxiv.org/abs/2407.06460), 2024.
+- [Error Accumulation in Second-Order Sequential Machine Unlearning](https://arxiv.org/abs/2611.03445), 2026 preprint.
+
+**Status:** exploratory research prototype, not certified removal, proof of privacy, or a claim of novel theory. See experiment-specific limitations before interpreting the results.
