@@ -18,7 +18,8 @@ Can a residual-triggered adaptive update preserve prediction fidelity to full re
 - [Phase 6](demo/README.md): interactive browser-based synthetic unlearning lab. Select and delete records; compare fresh retraining, single-step and adaptive updates, inspect research results, and export a deletion history.
 - [Phase 7](phase7/README.md): custom numeric CSV training, model-based poisoning assessment, sequential model repair, record exclusion audit, and learned membership inference using eight shadow models.
 - [Phase 8](phase8/README.md): neural-network activation clustering, learned reference disagreement, selected-cluster repair, controlled synthetic evaluation over five seeds and clean negative control.
-- Next: model tampering detection, stronger poisoning detection, real cybersecurity benchmarks, tamper-evident reports.
+- [Phase 9](phase9/README.md): model checkpoint fingerprint comparison, learned behavioural tampering assessment, verified local rollback and evaluation on disjoint model seeds.
+- Next: stronger poisoning detection, real cybersecurity benchmarks, tamper-evident reports.
 
 ### Phase 3 benchmark
 
