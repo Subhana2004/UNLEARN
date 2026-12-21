@@ -21,3 +21,6 @@ Run `node tests/security-lab.test.cjs` for CSV compatibility, disjoint split, si
 
 ## Guided interface
 The main page opens a three-step workflow: choose a CSV or a sample controlled attack, scan the model and manually select records, then review exclusion, recovery and privacy results. Advanced metrics and IDs are expandable. The previous synthetic experiment and security audit are still available under More. The algorithms and benchmark results are unchanged.
+
+## Backdoor lab (Phase 8)
+The Backdoor lab tab trains a small neural network on a controlled synthetic example, clusters learned hidden activations, ranks groups using an independent learned reference model, and lets the user choose a group for approximate warm-start repair. It reports clean and challenge performance before/after, fresh-retained comparison, exclusion verification and simulated detection mistakes. A clean control is available. No cluster is automatically declared malicious. See [Phase 8 results](../phase8/README.md).
