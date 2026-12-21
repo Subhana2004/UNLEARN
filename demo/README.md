@@ -27,3 +27,6 @@ The Backdoor lab tab trains a small neural network on a controlled synthetic exa
 
 ## Model integrity (Phase 9)
 The Model integrity tab creates a local trusted neural checkpoint, verifies canonical SHA-256 fingerprints, and scores prediction deviations with a learned detector. It supports unchanged, authorized-revision and simulated damage examples, constrained JSON checkpoint export/import, and verified checkpoint rollback. Model-change evidence is not authorization proof. See [Phase 9](../phase9/README.md) for limitations and held-out evaluation.
+
+## Advanced model integrity (Phase 9.1)
+The browser now runs a pretrained random forest on prediction, activation and parameter comparisons, plus two learned layer-evidence scores. Validation selected the random forest; on 368 held-out synthetic checkpoint comparisons it achieved ROC-AUC .972 and F1 .930. Unseen-fault recall remains limited (56.25%). See [the benchmark and limitations](../phase9_1/README.md).
