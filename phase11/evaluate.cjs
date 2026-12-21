@@ -59,4 +59,4 @@ function benchmark(d){
  return {cleanBaseline:baseMetrics,summary,scenarios};
 }
 if(require.main===module){const train=parse(process.argv[2]||'/tmp/phase11/train.csv','train'),test=parse(process.argv[3]||'/tmp/phase11/test.csv','test'),d=prepare(train.rows,test.rows);const result={scope:'UNSW-NB15 sampled official partitions via public mirror; simulated training label noise, no real poisoned dataset; correlated repeated scenarios.',features:FEATURES,preprocessing:'log1p; standardization fitted on auxiliary partition only; exact selected-vector duplicates removed across all partitions',sampleHashes:{train:train.sha256,test:test.sha256},counts:d.counts,...benchmark(d)};fs.writeFileSync(path.join(__dirname,'results.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({counts:result.counts,cleanBaseline:result.cleanBaseline,summary:result.summary},null,2))}
-module.exports={parse,prepare,util,detectMetrics};
+module.exports={parse,prepare,util,detectMetrics,benchmark};
