@@ -15,7 +15,7 @@ function features(ref,cand,probe){
  const layer=(lo,hi)=>{const x=sorted(a.slice(lo,hi)),y=sorted(b.slice(lo,hi));return stats(y.map((v,i)=>v-x[i]))};
  return [...I.features(ref,cand,probe),...stats(h),...layer(0,32),...layer(32,41)];
 }
-function tree(t,x){let i=0;while(t[i][0]>=0){const [f,th,l,r]=t[i];i=x[f]<=th?l:r}return t[i][1]}
+function tree(t,x){let i=0;while(t[i][0]>=0){const [f,th,l,r]=t[i];i=Math.fround(x[f])<=th?l:r}return t[i][1]}
 function infer(m,x){
  if(m.type==='forest')return mean(m.trees.map(t=>tree(t,x)));
  if(m.type==='logistic'){const z=m.bias+m.coef.reduce((s,v,i)=>s+v*(x[i]-m.center[i])/m.scale[i],0);return 1/(1+Math.exp(-z))}
