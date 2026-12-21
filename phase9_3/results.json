@@ -1,0 +1,2447 @@
+{
+  "cases": 128,
+  "exact_recoveries": 66,
+  "authorized_block_preserved": 102,
+  "mean": {
+    "before_error": 0.08386631270771894,
+    "after_error": 0.03503369208187972,
+    "rollback_error": 0.08645376442926711,
+    "before_accuracy": 0.9878906249999999,
+    "after_accuracy": 0.9882291666666667,
+    "approved_accuracy": 0.9882291666666667
+  },
+  "rows": [
+    {
+      "kind": "mixed noise",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.10116813026478995,
+      "after_error": 0.0,
+      "rollback_error": 0.11320126672960391,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.12666157140810919,
+      "after_error": 0.0,
+      "rollback_error": 0.11320126672960391,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.06062998006791096,
+      "after_error": 0.06062998006791096,
+      "rollback_error": 0.11320126672960391,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.05126479393518929,
+      "after_error": 0.05126479393518929,
+      "rollback_error": 0.11320126672960391,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        true,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.054578161574283475,
+      "after_error": 0.0923391636224641,
+      "rollback_error": 0.0923391636224641,
+      "before_accuracy": 0.9933333333333333,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.16210747293423827,
+      "after_error": 0.0,
+      "rollback_error": 0.0923391636224641,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.07090998601864638,
+      "after_error": 0.07090998601864638,
+      "rollback_error": 0.0923391636224641,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        true,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.006078127205394833,
+      "after_error": 0.0923391636224641,
+      "rollback_error": 0.0923391636224641,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.10850513801648673,
+      "after_error": 0.0,
+      "rollback_error": 0.07874468899558525,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.12873690504938304,
+      "after_error": 0.0,
+      "rollback_error": 0.07874468899558525,
+      "before_accuracy": 0.9833333333333333,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.05939404764045808,
+      "after_error": 0.098632545035239,
+      "rollback_error": 0.07874468899558525,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.06261056249393979,
+      "after_error": 0.06261056249393979,
+      "rollback_error": 0.07874468899558525,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.05935563285590395,
+      "after_error": 0.0,
+      "rollback_error": 0.06093430328027351,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.15261007891318032,
+      "after_error": 0.0,
+      "rollback_error": 0.06093430328027351,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.07007892174362537,
+      "after_error": 0.07007892174362537,
+      "rollback_error": 0.06093430328027351,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.02527538576020969,
+      "after_error": 0.02527538576020969,
+      "rollback_error": 0.06093430328027351,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.1059616459570398,
+      "after_error": 0.0,
+      "rollback_error": 0.05364560080543151,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.1820793656507231,
+      "after_error": 0.0,
+      "rollback_error": 0.05364560080543151,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.0638210862074426,
+      "after_error": 0.08337254662341516,
+      "rollback_error": 0.05364560080543151,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.05260731121713565,
+      "after_error": 0.05260731121713565,
+      "rollback_error": 0.05364560080543151,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.052645228135304076,
+      "after_error": 0.0,
+      "rollback_error": 0.052706123453470546,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.16852347582068317,
+      "after_error": 0.0,
+      "rollback_error": 0.052706123453470546,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.07175734814013374,
+      "after_error": 0.07175734814013374,
+      "rollback_error": 0.052706123453470546,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.025698580123816,
+      "after_error": 0.0,
+      "rollback_error": 0.052706123453470546,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.10229520820748479,
+      "after_error": 0.0,
+      "rollback_error": 0.1319863870188305,
+      "before_accuracy": 0.9833333333333333,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        true,
+        true
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.21316023977629725,
+      "after_error": 0.1319863870188305,
+      "rollback_error": 0.1319863870188305,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.06214227206547975,
+      "after_error": 0.06214227206547975,
+      "rollback_error": 0.1319863870188305,
+      "before_accuracy": 0.9933333333333333,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.05539927492770806,
+      "after_error": 0.05539927492770806,
+      "rollback_error": 0.1319863870188305,
+      "before_accuracy": 0.9833333333333333,
+      "after_accuracy": 0.9833333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.045310621008262816,
+      "after_error": 0.045310621008262816,
+      "rollback_error": 0.11407296054208284,
+      "before_accuracy": 0.9833333333333333,
+      "after_accuracy": 0.9833333333333333,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.17971370033540263,
+      "after_error": 0.0,
+      "rollback_error": 0.11407296054208284,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.07194603534876337,
+      "after_error": 0.07194603534876337,
+      "rollback_error": 0.11407296054208284,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.023268997013035017,
+      "after_error": 0.0,
+      "rollback_error": 0.11407296054208284,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.09864924266155319,
+      "after_error": 0.0,
+      "rollback_error": 0.052902741784841494,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.1381645858083581,
+      "after_error": 0.0,
+      "rollback_error": 0.052902741784841494,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.06437243764302823,
+      "after_error": 0.06437243764302823,
+      "rollback_error": 0.052902741784841494,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.06415499341902405,
+      "after_error": 0.06415499341902405,
+      "rollback_error": 0.052902741784841494,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.049396009459848504,
+      "after_error": 0.0,
+      "rollback_error": 0.04819779601899305,
+      "before_accuracy": 0.9966666666666667,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.16528103438506797,
+      "after_error": 0.0,
+      "rollback_error": 0.04819779601899305,
+      "before_accuracy": 0.9933333333333333,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.07291078196672358,
+      "after_error": 0.07291078196672358,
+      "rollback_error": 0.04819779601899305,
+      "before_accuracy": 0.9933333333333333,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.023889042151313305,
+      "after_error": 0.0,
+      "rollback_error": 0.04819779601899305,
+      "before_accuracy": 0.9933333333333333,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.10328477333731645,
+      "after_error": 0.0,
+      "rollback_error": 0.07154448215665091,
+      "before_accuracy": 0.98,
+      "after_accuracy": 0.98,
+      "approved_accuracy": 0.98
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.10832053441419827,
+      "after_error": 0.0,
+      "rollback_error": 0.07154448215665091,
+      "before_accuracy": 0.98,
+      "after_accuracy": 0.98,
+      "approved_accuracy": 0.98
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.06167866349027314,
+      "after_error": 0.06167866349027314,
+      "rollback_error": 0.07154448215665091,
+      "before_accuracy": 0.98,
+      "after_accuracy": 0.98,
+      "approved_accuracy": 0.98
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.061600598147652195,
+      "after_error": 0.061600598147652195,
+      "rollback_error": 0.07154448215665091,
+      "before_accuracy": 0.9766666666666667,
+      "after_accuracy": 0.9766666666666667,
+      "approved_accuracy": 0.98
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.039286728086268,
+      "after_error": 0.0,
+      "rollback_error": 0.09570515338292727,
+      "before_accuracy": 0.9733333333333334,
+      "after_accuracy": 0.9733333333333334,
+      "approved_accuracy": 0.9733333333333334
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.1263185763951957,
+      "after_error": 0.0,
+      "rollback_error": 0.09570515338292727,
+      "before_accuracy": 0.9733333333333334,
+      "after_accuracy": 0.9733333333333334,
+      "approved_accuracy": 0.9733333333333334
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.07113320713981071,
+      "after_error": 0.0,
+      "rollback_error": 0.09570515338292727,
+      "before_accuracy": 0.9733333333333334,
+      "after_accuracy": 0.9733333333333334,
+      "approved_accuracy": 0.9733333333333334
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.006161734941069421,
+      "after_error": 0.0,
+      "rollback_error": 0.09570515338292727,
+      "before_accuracy": 0.9733333333333334,
+      "after_accuracy": 0.9733333333333334,
+      "approved_accuracy": 0.9733333333333334
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        true,
+        true
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.10405722129626088,
+      "after_error": 0.05864179197002175,
+      "rollback_error": 0.05864179197002175,
+      "before_accuracy": 0.9933333333333333,
+      "after_accuracy": 0.9966666666666667,
+      "approved_accuracy": 0.9966666666666667
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.047020047679476276,
+      "after_error": 0.0,
+      "rollback_error": 0.05864179197002175,
+      "before_accuracy": 0.9966666666666667,
+      "after_accuracy": 0.9966666666666667,
+      "approved_accuracy": 0.9966666666666667
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.06413196367462858,
+      "after_error": 0.06413196367462858,
+      "rollback_error": 0.05864179197002175,
+      "before_accuracy": 0.9966666666666667,
+      "after_accuracy": 0.9966666666666667,
+      "approved_accuracy": 0.9966666666666667
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.05044006536129402,
+      "after_error": 0.07735024213993721,
+      "rollback_error": 0.05864179197002175,
+      "before_accuracy": 0.9966666666666667,
+      "after_accuracy": 0.9966666666666667,
+      "approved_accuracy": 0.9966666666666667
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        true,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.053074803072107435,
+      "after_error": 0.07124536520587857,
+      "rollback_error": 0.07124536520587857,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.9966666666666667,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.15101824626563876,
+      "after_error": 0.0,
+      "rollback_error": 0.07124536520587857,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        true,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.07273312393788868,
+      "after_error": 0.07124536520587857,
+      "rollback_error": 0.07124536520587857,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.9966666666666667,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        true,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.019507557338827097,
+      "after_error": 0.07124536520587857,
+      "rollback_error": 0.07124536520587857,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.9966666666666667,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.10224233163079338,
+      "after_error": 0.0,
+      "rollback_error": 0.10824166436833496,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        true,
+        true
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.19424710344668644,
+      "after_error": 0.10824166436833496,
+      "rollback_error": 0.10824166436833496,
+      "before_accuracy": 0.9933333333333333,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.06336309952071961,
+      "after_error": 0.06336309952071961,
+      "rollback_error": 0.10824166436833496,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.0525663573304159,
+      "after_error": 0.0525663573304159,
+      "rollback_error": 0.10824166436833496,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.06449071189853509,
+      "after_error": 0.0,
+      "rollback_error": 0.09411738371003692,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.249965171717653,
+      "after_error": 0.0,
+      "rollback_error": 0.09411738371003692,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.07248327986437862,
+      "after_error": 0.07248327986437862,
+      "rollback_error": 0.09411738371003692,
+      "before_accuracy": 0.9933333333333333,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.04443425242136411,
+      "after_error": 0.0,
+      "rollback_error": 0.09411738371003692,
+      "before_accuracy": 0.9933333333333333,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.09108519545636048,
+      "after_error": 0.09901179529860718,
+      "rollback_error": 0.03881781520036768,
+      "before_accuracy": 0.98,
+      "after_accuracy": 0.9766666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.15407247315878014,
+      "after_error": 0.0,
+      "rollback_error": 0.03881781520036768,
+      "before_accuracy": 0.98,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.06474883296668467,
+      "after_error": 0.07549327220009426,
+      "rollback_error": 0.03881781520036768,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.042265212173811614,
+      "after_error": 0.042265212173811614,
+      "rollback_error": 0.03881781520036768,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.055237958033973966,
+      "after_error": 0.0,
+      "rollback_error": 0.11209474161313632,
+      "before_accuracy": 0.9833333333333333,
+      "after_accuracy": 0.9833333333333333,
+      "approved_accuracy": 0.9833333333333333
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.11291356359099704,
+      "after_error": 0.0,
+      "rollback_error": 0.11209474161313632,
+      "before_accuracy": 0.9833333333333333,
+      "after_accuracy": 0.9833333333333333,
+      "approved_accuracy": 0.9833333333333333
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.07290342513173187,
+      "after_error": 0.0,
+      "rollback_error": 0.11209474161313632,
+      "before_accuracy": 0.9833333333333333,
+      "after_accuracy": 0.9833333333333333,
+      "approved_accuracy": 0.9833333333333333
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.035467711464790164,
+      "after_error": 0.0,
+      "rollback_error": 0.11209474161313632,
+      "before_accuracy": 0.9833333333333333,
+      "after_accuracy": 0.9833333333333333,
+      "approved_accuracy": 0.9833333333333333
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.09538594242935312,
+      "after_error": 0.0,
+      "rollback_error": 0.12919891725316723,
+      "before_accuracy": 0.9933333333333333,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.1576803316262474,
+      "after_error": 0.0,
+      "rollback_error": 0.12919891725316723,
+      "before_accuracy": 0.9933333333333333,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.06170427068955602,
+      "after_error": 0.06170427068955602,
+      "rollback_error": 0.12919891725316723,
+      "before_accuracy": 0.9933333333333333,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.03694954540478249,
+      "after_error": 0.0,
+      "rollback_error": 0.12919891725316723,
+      "before_accuracy": 0.9966666666666667,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.04225438669340076,
+      "after_error": 0.11046943061575655,
+      "rollback_error": 0.10206890763466613,
+      "before_accuracy": 0.9933333333333333,
+      "after_accuracy": 0.9966666666666667,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.15132542052810133,
+      "after_error": 0.0,
+      "rollback_error": 0.10206890763466613,
+      "before_accuracy": 0.9933333333333333,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.07185616439812419,
+      "after_error": 0.07185616439812419,
+      "rollback_error": 0.10206890763466613,
+      "before_accuracy": 0.9933333333333333,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        true,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.016400248524408013,
+      "after_error": 0.10206890763466613,
+      "rollback_error": 0.10206890763466613,
+      "before_accuracy": 0.9933333333333333,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        true,
+        true
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.09788985655147256,
+      "after_error": 0.03164524236018755,
+      "rollback_error": 0.03164524236018755,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.124665652021918,
+      "after_error": 0.0,
+      "rollback_error": 0.03164524236018755,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.06265292653440599,
+      "after_error": 0.07019124281105645,
+      "rollback_error": 0.03164524236018755,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.050831895538503716,
+      "after_error": 0.05987739947653341,
+      "rollback_error": 0.03164524236018755,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.03977683191727773,
+      "after_error": 0.0,
+      "rollback_error": 0.05154390790620278,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.17848169998977773,
+      "after_error": 0.0,
+      "rollback_error": 0.05154390790620278,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.07131045275810921,
+      "after_error": 0.07131045275810921,
+      "rollback_error": 0.05154390790620278,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.014756444980169441,
+      "after_error": 0.0,
+      "rollback_error": 0.05154390790620278,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.10349003092724518,
+      "after_error": 0.0,
+      "rollback_error": 0.13535148698404575,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        true,
+        true
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.2115844479424042,
+      "after_error": 0.13535148698404575,
+      "rollback_error": 0.13535148698404575,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.06458658766679358,
+      "after_error": 0.06458658766679358,
+      "rollback_error": 0.13535148698404575,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.0658992383884798,
+      "after_error": 0.0658992383884798,
+      "rollback_error": 0.13535148698404575,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.060460534947042975,
+      "after_error": 0.12830076962524495,
+      "rollback_error": 0.11316188050906353,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        true,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.2064974604467857,
+      "after_error": 0.11316188050906353,
+      "rollback_error": 0.11316188050906353,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.0740690408564716,
+      "after_error": 0.0740690408564716,
+      "rollback_error": 0.11316188050906353,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        true,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.03830329277226916,
+      "after_error": 0.11316188050906353,
+      "rollback_error": 0.11316188050906353,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.08928128991119005,
+      "after_error": 0.0,
+      "rollback_error": 0.049389770055837695,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.13786287327414087,
+      "after_error": 0.0,
+      "rollback_error": 0.049389770055837695,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.061645468270216414,
+      "after_error": 0.0789905889611084,
+      "rollback_error": 0.049389770055837695,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.04454133057250354,
+      "after_error": 0.04454133057250354,
+      "rollback_error": 0.049389770055837695,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.99
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        true,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.0535453403225553,
+      "after_error": 0.07377834294310459,
+      "rollback_error": 0.07377834294310459,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.12714019677517444,
+      "after_error": 0.0,
+      "rollback_error": 0.07377834294310459,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        true,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.0710876347024422,
+      "after_error": 0.07377834294310459,
+      "rollback_error": 0.07377834294310459,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        true,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": false,
+      "before_error": 0.04043153173630021,
+      "after_error": 0.07377834294310459,
+      "rollback_error": 0.07377834294310459,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.99,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.10053616922921273,
+      "after_error": 0.0,
+      "rollback_error": 0.09865553506642036,
+      "before_accuracy": 0.99,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.07665821833182127,
+      "after_error": 0.0,
+      "rollback_error": 0.09865553506642036,
+      "before_accuracy": 0.9933333333333333,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.06315902922613363,
+      "after_error": 0.06315902922613363,
+      "rollback_error": 0.09865553506642036,
+      "before_accuracy": 0.9933333333333333,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.038022277727423816,
+      "after_error": 0.038022277727423816,
+      "rollback_error": 0.09865553506642036,
+      "before_accuracy": 0.9933333333333333,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.0516612905168399,
+      "after_error": 0.0,
+      "rollback_error": 0.10642384005317665,
+      "before_accuracy": 0.9933333333333333,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.19251703976947546,
+      "after_error": 0.0,
+      "rollback_error": 0.10642384005317665,
+      "before_accuracy": 0.9933333333333333,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.07284342843015615,
+      "after_error": 0.07284342843015615,
+      "rollback_error": 0.10642384005317665,
+      "before_accuracy": 0.9933333333333333,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.025155673394945486,
+      "after_error": 0.0,
+      "rollback_error": 0.10642384005317665,
+      "before_accuracy": 0.9933333333333333,
+      "after_accuracy": 0.9933333333333333,
+      "approved_accuracy": 0.9933333333333333
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.10368188829726266,
+      "after_error": 0.0,
+      "rollback_error": 0.08047798990609718,
+      "before_accuracy": 0.9833333333333333,
+      "after_accuracy": 0.9833333333333333,
+      "approved_accuracy": 0.9833333333333333
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.09521597602522336,
+      "after_error": 0.0,
+      "rollback_error": 0.08047798990609718,
+      "before_accuracy": 0.9833333333333333,
+      "after_accuracy": 0.9833333333333333,
+      "approved_accuracy": 0.9833333333333333
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.06214850044389843,
+      "after_error": 0.06214850044389843,
+      "rollback_error": 0.08047798990609718,
+      "before_accuracy": 0.9833333333333333,
+      "after_accuracy": 0.9833333333333333,
+      "approved_accuracy": 0.9833333333333333
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.048983779047137854,
+      "after_error": 0.048983779047137854,
+      "rollback_error": 0.08047798990609718,
+      "before_accuracy": 0.9833333333333333,
+      "after_accuracy": 0.9833333333333333,
+      "approved_accuracy": 0.9833333333333333
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.05298597014493816,
+      "after_error": 0.0,
+      "rollback_error": 0.084223074157062,
+      "before_accuracy": 0.9833333333333333,
+      "after_accuracy": 0.9833333333333333,
+      "approved_accuracy": 0.9833333333333333
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.20592132641287048,
+      "after_error": 0.0,
+      "rollback_error": 0.084223074157062,
+      "before_accuracy": 0.9833333333333333,
+      "after_accuracy": 0.9833333333333333,
+      "approved_accuracy": 0.9833333333333333
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.0724448846357283,
+      "after_error": 0.0,
+      "rollback_error": 0.084223074157062,
+      "before_accuracy": 0.9833333333333333,
+      "after_accuracy": 0.9833333333333333,
+      "approved_accuracy": 0.9833333333333333
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.03009731977315413,
+      "after_error": 0.0,
+      "rollback_error": 0.084223074157062,
+      "before_accuracy": 0.9833333333333333,
+      "after_accuracy": 0.9833333333333333,
+      "approved_accuracy": 0.9833333333333333
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.10628298076614542,
+      "after_error": 0.0,
+      "rollback_error": 0.10937879020613522,
+      "before_accuracy": 0.9833333333333333,
+      "after_accuracy": 0.9833333333333333,
+      "approved_accuracy": 0.9833333333333333
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        true,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.19836871897270036,
+      "after_error": 0.0,
+      "rollback_error": 0.10937879020613522,
+      "before_accuracy": 0.9833333333333333,
+      "after_accuracy": 0.9833333333333333,
+      "approved_accuracy": 0.9833333333333333
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.06305006457410298,
+      "after_error": 0.06305006457410298,
+      "rollback_error": 0.10937879020613522,
+      "before_accuracy": 0.9833333333333333,
+      "after_accuracy": 0.9833333333333333,
+      "approved_accuracy": 0.9833333333333333
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        false
+      ],
+      "true_layers": [
+        1,
+        0
+      ],
+      "exact": false,
+      "retained": true,
+      "before_error": 0.06698001591096926,
+      "after_error": 0.06698001591096926,
+      "rollback_error": 0.10937879020613522,
+      "before_accuracy": 0.9833333333333333,
+      "after_accuracy": 0.9833333333333333,
+      "approved_accuracy": 0.9833333333333333
+    },
+    {
+      "kind": "mixed noise",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.039326956688250043,
+      "after_error": 0.0,
+      "rollback_error": 0.15208334684244976,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed missing",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.09627983546947422,
+      "after_error": 0.0,
+      "rollback_error": 0.15208334684244976,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed scale",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.07296471851309325,
+      "after_error": 0.0,
+      "rollback_error": 0.15208334684244976,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    },
+    {
+      "kind": "mixed sparse",
+      "selected": [
+        false,
+        true
+      ],
+      "true_layers": [
+        0,
+        1
+      ],
+      "exact": true,
+      "retained": true,
+      "before_error": 0.009885656492482327,
+      "after_error": 0.0,
+      "rollback_error": 0.15208334684244976,
+      "before_accuracy": 0.9866666666666667,
+      "after_accuracy": 0.9866666666666667,
+      "approved_accuracy": 0.9866666666666667
+    }
+  ]
+}
