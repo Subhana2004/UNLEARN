@@ -24,3 +24,6 @@ The main page opens a three-step workflow: choose a CSV or a sample controlled a
 
 ## Backdoor lab (Phase 8)
 The Backdoor lab tab trains a small neural network on a controlled synthetic example, clusters learned hidden activations, ranks groups using an independent learned reference model, and lets the user choose a group for approximate warm-start repair. It reports clean and challenge performance before/after, fresh-retained comparison, exclusion verification and simulated detection mistakes. A clean control is available. No cluster is automatically declared malicious. See [Phase 8 results](../phase8/README.md).
+
+## Model integrity (Phase 9)
+The Model integrity tab creates a local trusted neural checkpoint, verifies canonical SHA-256 fingerprints, and scores prediction deviations with a learned detector. It supports unchanged, authorized-revision and simulated damage examples, constrained JSON checkpoint export/import, and verified checkpoint rollback. Model-change evidence is not authorization proof. See [Phase 9](../phase9/README.md) for limitations and held-out evaluation.
