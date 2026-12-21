@@ -42,3 +42,6 @@ The Research tab includes results from the offline UNSW-NB15 pilot with simulate
 
 ## Phase 11.1 — Cross-dataset transfer
 The Research tab adds the frozen Phase 10 detector's results on a sampled CIC-IDS2017 DDoS capture, including the increased intrusion false-alarm rate and false removals. The classifier is fitted on target data; only the poisoning detector is transferred unchanged. [Reproduction and limitations](../phase11_1/README.md).
+
+## Phase 11.2 — Selective review
+The scan shows likely poisoned, uncertain and likely clean review categories from independent synthetic calibration. Bulk selection only selects likely-poisoned records; users confirm any removal. Test false flags fell but calibration Brier score worsened and recall declined on synthetic and UNSW. [Results and limitations](../phase11_2/README.md).
