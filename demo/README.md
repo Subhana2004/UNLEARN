@@ -33,3 +33,6 @@ The browser now runs a pretrained random forest on prediction, activation and pa
 
 ## Phases 9.2–9.4
 The integrity tab now compares the earlier detector with a validation-selected Gradient Boosting detector, and offers user-initiated selective block rollback with learned layer evidence. Try either mixed-damage example to see success or failure. See [generalization stress test](../phase9_2/README.md), [selective repair](../phase9_3/README.md), and [real-data evaluation](../phase9_4/README.md); the latter runs offline on handwritten digits models, not in the browser. Generalization and selective repair remain incomplete.
+
+## Phase 10 — Advanced poisoning ranking
+The security lab now uses a validation-selected random forest combining cross-fitted loss, gradient/influence, independent auxiliary neural and logistic predictions, nearest-neighbor evidence and hidden-activation clustering. User controls deletion; the score is not a calibrated probability or a threat verdict. The simulation menu offers random or ambiguous label errors. The recovery details report Hessian builds as work proxies. [Phase 10 benchmark and limitations](../phase10/README.md).
