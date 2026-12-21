@@ -45,5 +45,5 @@ function repair(data,model,ids){const selected=new Set(ids),retained=data.traini
  const hits=ids.filter(id=>data.ids.has(id)).length,fp=ids.length-hits;
  return {before:evaluate(model,data),after:evaluate(updated,data),fresh:evaluate(fresh,data),clean:evaluate(clean,data),excluded:ids.filter(id=>!retained.some(p=>p.id===id)).length,selected:ids.length,hits,fp,missed:data.ids.size-hits,totalPoison:data.ids.size,precision:ids.length?hits/ids.length:0,recall:data.ids.size?hits/data.ids.size:null,gap:Math.max(...data.test.map(p=>Math.abs(forward(updated,p.x).p-forward(fresh,p.x).p))),attackGap:Math.max(...data.challenge.map(p=>Math.abs(forward(updated,p.x).p-forward(fresh,p.x).p)))}
 }
-root.BackdoorLab={generate,train,scan,evaluate,repair};if(typeof module!=='undefined')module.exports=root.BackdoorLab;
+root.BackdoorLab={generate,train,scan,evaluate,repair,predict:(w,x)=>forward(w,x).p};if(typeof module!=='undefined')module.exports=root.BackdoorLab;
 })(typeof globalThis!=='undefined'?globalThis:this);
