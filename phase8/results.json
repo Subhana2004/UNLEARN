@@ -1,0 +1,355 @@
+{
+  "scope": "Five fixed-seed synthetic trials; highest learned-disagreement cluster selected for benchmarking. Clean control forces removal only to demonstrate risk.",
+  "trials": [
+    {
+      "seed": 83,
+      "clusters": [
+        {
+          "key": "1-0",
+          "label": 1,
+          "count": 95,
+          "disagreement": 0.9195534056410151
+        },
+        {
+          "key": "0-1",
+          "label": 0,
+          "count": 13,
+          "disagreement": 0.10825602955363813
+        },
+        {
+          "key": "0-0",
+          "label": 0,
+          "count": 198,
+          "disagreement": 0.04317926875193349
+        },
+        {
+          "key": "1-1",
+          "label": 1,
+          "count": 294,
+          "disagreement": 0.015906905807779984
+        }
+      ],
+      "result": {
+        "before": {
+          "accuracy": 0.9433333333333334,
+          "attackSuccess": 0.98
+        },
+        "after": {
+          "accuracy": 0.99,
+          "attackSuccess": 0.006666666666666667
+        },
+        "fresh": {
+          "accuracy": 0.99,
+          "attackSuccess": 0.006666666666666667
+        },
+        "clean": {
+          "accuracy": 0.99,
+          "attackSuccess": 0.006666666666666667
+        },
+        "excluded": 95,
+        "selected": 95,
+        "hits": 90,
+        "fp": 5,
+        "missed": 0,
+        "totalPoison": 90,
+        "precision": 0.9473684210526315,
+        "recall": 1,
+        "gap": 0.00505253513882678,
+        "attackGap": 0.004429523250618517
+      }
+    },
+    {
+      "seed": 84,
+      "clusters": [
+        {
+          "key": "1-1",
+          "label": 1,
+          "count": 95,
+          "disagreement": 0.9647306396490091
+        },
+        {
+          "key": "0-0",
+          "label": 0,
+          "count": 21,
+          "disagreement": 0.0637309833522142
+        },
+        {
+          "key": "0-1",
+          "label": 0,
+          "count": 185,
+          "disagreement": 0.01955605598646138
+        },
+        {
+          "key": "1-0",
+          "label": 1,
+          "count": 299,
+          "disagreement": 0.015035213755296853
+        }
+      ],
+      "result": {
+        "before": {
+          "accuracy": 0.95,
+          "attackSuccess": 0.9712230215827338
+        },
+        "after": {
+          "accuracy": 0.9966666666666667,
+          "attackSuccess": 0
+        },
+        "fresh": {
+          "accuracy": 0.9966666666666667,
+          "attackSuccess": 0
+        },
+        "clean": {
+          "accuracy": 0.99,
+          "attackSuccess": 0
+        },
+        "excluded": 95,
+        "selected": 95,
+        "hits": 90,
+        "fp": 5,
+        "missed": 0,
+        "totalPoison": 90,
+        "precision": 0.9473684210526315,
+        "recall": 1,
+        "gap": 0.004395647344664133,
+        "attackGap": 0.009987850363239015
+      }
+    },
+    {
+      "seed": 85,
+      "clusters": [
+        {
+          "key": "1-0",
+          "label": 1,
+          "count": 91,
+          "disagreement": 0.9795147711856357
+        },
+        {
+          "key": "0-1",
+          "label": 0,
+          "count": 19,
+          "disagreement": 0.1731039591016159
+        },
+        {
+          "key": "1-1",
+          "label": 1,
+          "count": 312,
+          "disagreement": 0.021309088360007816
+        },
+        {
+          "key": "0-0",
+          "label": 0,
+          "count": 178,
+          "disagreement": 0.007438249507658177
+        }
+      ],
+      "result": {
+        "before": {
+          "accuracy": 0.9566666666666667,
+          "attackSuccess": 1
+        },
+        "after": {
+          "accuracy": 0.9966666666666667,
+          "attackSuccess": 0
+        },
+        "fresh": {
+          "accuracy": 0.9966666666666667,
+          "attackSuccess": 0
+        },
+        "clean": {
+          "accuracy": 0.9966666666666667,
+          "attackSuccess": 0.006802721088435374
+        },
+        "excluded": 91,
+        "selected": 91,
+        "hits": 89,
+        "fp": 2,
+        "missed": 1,
+        "totalPoison": 90,
+        "precision": 0.978021978021978,
+        "recall": 0.9888888888888889,
+        "gap": 0.006094563304734124,
+        "attackGap": 0.005716367369194397
+      }
+    },
+    {
+      "seed": 86,
+      "clusters": [
+        {
+          "key": "1-1",
+          "label": 1,
+          "count": 92,
+          "disagreement": 0.9835403204063483
+        },
+        {
+          "key": "1-0",
+          "label": 1,
+          "count": 293,
+          "disagreement": 0.042424798970407684
+        },
+        {
+          "key": "0-0",
+          "label": 0,
+          "count": 199,
+          "disagreement": 0.015852998019605147
+        },
+        {
+          "key": "0-1",
+          "label": 0,
+          "count": 16,
+          "disagreement": 0.014213226955815719
+        }
+      ],
+      "result": {
+        "before": {
+          "accuracy": 0.9633333333333334,
+          "attackSuccess": 0.9714285714285714
+        },
+        "after": {
+          "accuracy": 0.9933333333333333,
+          "attackSuccess": 0.014285714285714285
+        },
+        "fresh": {
+          "accuracy": 0.9933333333333333,
+          "attackSuccess": 0.014285714285714285
+        },
+        "clean": {
+          "accuracy": 0.9933333333333333,
+          "attackSuccess": 0.02142857142857143
+        },
+        "excluded": 92,
+        "selected": 92,
+        "hits": 90,
+        "fp": 2,
+        "missed": 0,
+        "totalPoison": 90,
+        "precision": 0.9782608695652174,
+        "recall": 1,
+        "gap": 0.006211104456684102,
+        "attackGap": 0.005860057710745048
+      }
+    },
+    {
+      "seed": 87,
+      "clusters": [
+        {
+          "key": "1-1",
+          "label": 1,
+          "count": 101,
+          "disagreement": 0.9379564880108737
+        },
+        {
+          "key": "0-0",
+          "label": 0,
+          "count": 40,
+          "disagreement": 0.11209687092100411
+        },
+        {
+          "key": "1-0",
+          "label": 1,
+          "count": 284,
+          "disagreement": 0.013467706889356529
+        },
+        {
+          "key": "0-1",
+          "label": 0,
+          "count": 175,
+          "disagreement": 0.0067649174226856726
+        }
+      ],
+      "result": {
+        "before": {
+          "accuracy": 0.97,
+          "attackSuccess": 0.9473684210526315
+        },
+        "after": {
+          "accuracy": 0.9866666666666667,
+          "attackSuccess": 0
+        },
+        "fresh": {
+          "accuracy": 0.9866666666666667,
+          "attackSuccess": 0
+        },
+        "clean": {
+          "accuracy": 0.9833333333333333,
+          "attackSuccess": 0.013157894736842105
+        },
+        "excluded": 101,
+        "selected": 101,
+        "hits": 90,
+        "fp": 11,
+        "missed": 0,
+        "totalPoison": 90,
+        "precision": 0.8910891089108911,
+        "recall": 1,
+        "gap": 0.008445997951382983,
+        "attackGap": 0.007033452516586602
+      }
+    }
+  ],
+  "control": {
+    "seed": 83,
+    "clusters": [
+      {
+        "key": "0-0",
+        "label": 0,
+        "count": 77,
+        "disagreement": 0.15952751702218712
+      },
+      {
+        "key": "1-0",
+        "label": 1,
+        "count": 75,
+        "disagreement": 0.0842192217027
+      },
+      {
+        "key": "0-1",
+        "label": 0,
+        "count": 224,
+        "disagreement": 0.00996036542754075
+      },
+      {
+        "key": "1-1",
+        "label": 1,
+        "count": 224,
+        "disagreement": 0.005183055239183407
+      }
+    ],
+    "result": {
+      "before": {
+        "accuracy": 0.99,
+        "attackSuccess": 0.006666666666666667
+      },
+      "after": {
+        "accuracy": 0.98,
+        "attackSuccess": 0.03333333333333333
+      },
+      "fresh": {
+        "accuracy": 0.98,
+        "attackSuccess": 0.03333333333333333
+      },
+      "clean": {
+        "accuracy": 0.99,
+        "attackSuccess": 0.006666666666666667
+      },
+      "excluded": 77,
+      "selected": 77,
+      "hits": 0,
+      "fp": 77,
+      "missed": 0,
+      "totalPoison": 0,
+      "precision": 0,
+      "recall": null,
+      "gap": 0.008451745685242207,
+      "attackGap": 0.0077100741829487784
+    }
+  },
+  "averages": {
+    "attackBefore": 0.9740040028127874,
+    "attackAfter": 0.004190476190476191,
+    "cleanAccuracyBefore": 0.9566666666666667,
+    "cleanAccuracyAfter": 0.9926666666666666,
+    "precision": 0.9484217597206699,
+    "recall": 0.9977777777777778
+  }
+}
