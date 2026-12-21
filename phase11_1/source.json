@@ -1,0 +1,110 @@
+{
+  "repo": "kliuc/openai-ddos-udf",
+  "ref": "main",
+  "path": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+  "sha": "2ea67a8fbcfee81d405dd625c9a2a5db33b07d54",
+  "n": 225745,
+  "selection": "One 100-row block per equal ordered stratum, fixed seed 20261221 before labels; alternating train/test strata.",
+  "blocks": [
+    {
+      "start": 5835,
+      "end": 5934,
+      "split": "train"
+    },
+    {
+      "start": 14758,
+      "end": 14857,
+      "split": "test"
+    },
+    {
+      "start": 27565,
+      "end": 27664,
+      "split": "train"
+    },
+    {
+      "start": 38765,
+      "end": 38864,
+      "split": "test"
+    },
+    {
+      "start": 50988,
+      "end": 51087,
+      "split": "train"
+    },
+    {
+      "start": 64761,
+      "end": 64860,
+      "split": "test"
+    },
+    {
+      "start": 77949,
+      "end": 78048,
+      "split": "train"
+    },
+    {
+      "start": 82016,
+      "end": 82115,
+      "split": "test"
+    },
+    {
+      "start": 93118,
+      "end": 93217,
+      "split": "train"
+    },
+    {
+      "start": 103888,
+      "end": 103987,
+      "split": "test"
+    },
+    {
+      "start": 117698,
+      "end": 117797,
+      "split": "train"
+    },
+    {
+      "start": 129223,
+      "end": 129322,
+      "split": "test"
+    },
+    {
+      "start": 135883,
+      "end": 135982,
+      "split": "train"
+    },
+    {
+      "start": 147733,
+      "end": 147832,
+      "split": "test"
+    },
+    {
+      "start": 161592,
+      "end": 161691,
+      "split": "train"
+    },
+    {
+      "start": 178937,
+      "end": 179036,
+      "split": "test"
+    },
+    {
+      "start": 181156,
+      "end": 181255,
+      "split": "train"
+    },
+    {
+      "start": 193935,
+      "end": 194034,
+      "split": "test"
+    },
+    {
+      "start": 204361,
+      "end": 204460,
+      "split": "train"
+    },
+    {
+      "start": 225099,
+      "end": 225198,
+      "split": "test"
+    }
+  ]
+}
