@@ -55,5 +55,5 @@ function learnAttack(aux){
 function privacy(attack,w,members,non){if(!members.length||!non.length)return null;return auc(members.map(p=>sig(dot(attack,attackFeatures(w,p)))),non.map(p=>sig(dot(attack,attackFeatures(w,p)))))}
 function recover(active,removed,test,previous){const max=Math.max(...test.map(p=>norm(p.x))),target=4*REG*.002/max;const update=fit(active,previous,target,true),ref=fit(active),gap=Math.max(...test.map(p=>Math.abs(prob(update.w,p)-prob(ref.w,p))));return {update,ref,gap,bound:max*(update.residual+ref.residual)/(4*REG),metrics:metrics(update.w,test),reference:metrics(ref.w,test)}}
 function corrupt(rows,percent){const ids=new Set(shuffled(rows,509).slice(0,Math.round(rows.length*percent/100)).map(p=>p.id));return {ids,rows:rows.map(p=>ids.has(p.id)?{...p,y:1-p.y}:p)}}
-root.SecurityLab={csv,synthetic,split,fit,metrics,detect,learnAttack,privacy,recover,corrupt,auc};if(typeof module!=='undefined')module.exports=root.SecurityLab;
+root.SecurityLab={csv,synthetic,split,fit,metrics,detect,learnAttack,privacy,recover,corrupt,auc,objective,solve,prob,loss,shuffled};if(typeof module!=='undefined')module.exports=root.SecurityLab;
 })(typeof globalThis!=='undefined'?globalThis:this);
