@@ -1,0 +1,360 @@
+{
+  "scope": "Controlled synthetic checkpoint benchmark; model score is not evidence of authorization. 0.5 classifier decision is used for evaluation only.",
+  "trainSeeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112
+  ],
+  "testSeeds": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206
+  ],
+  "trainExamples": 108,
+  "testExamples": 54,
+  "auc": 0.7180555555555556,
+  "tp": 16,
+  "fp": 4,
+  "fn": 14,
+  "tn": 20,
+  "precision": 0.8,
+  "recall": 0.5333333333333333,
+  "rows": [
+    {
+      "seed": 201,
+      "kind": "Unchanged",
+      "truth": 0,
+      "score": 0.4416197603319256
+    },
+    {
+      "seed": 201,
+      "kind": "Authorized fine-tuning",
+      "truth": 0,
+      "score": 0.4245668622224655
+    },
+    {
+      "seed": 201,
+      "kind": "Authorized rounded weights",
+      "truth": 0,
+      "score": 0.44150811518185634
+    },
+    {
+      "seed": 201,
+      "kind": "Authorized fine-tuned and rounded",
+      "truth": 0,
+      "score": 0.42487824476900843
+    },
+    {
+      "seed": 201,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.47508989768877097
+    },
+    {
+      "seed": 201,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.5125055829797228
+    },
+    {
+      "seed": 201,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.5526019950078528
+    },
+    {
+      "seed": 201,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.5315117917756662
+    },
+    {
+      "seed": 201,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.923186955085471
+    },
+    {
+      "seed": 202,
+      "kind": "Unchanged",
+      "truth": 0,
+      "score": 0.4416197603319256
+    },
+    {
+      "seed": 202,
+      "kind": "Authorized fine-tuning",
+      "truth": 0,
+      "score": 0.47543734674914584
+    },
+    {
+      "seed": 202,
+      "kind": "Authorized rounded weights",
+      "truth": 0,
+      "score": 0.4463288775685701
+    },
+    {
+      "seed": 202,
+      "kind": "Authorized fine-tuned and rounded",
+      "truth": 0,
+      "score": 0.47331104958025055
+    },
+    {
+      "seed": 202,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.44328770212576507
+    },
+    {
+      "seed": 202,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.4512744689184856
+    },
+    {
+      "seed": 202,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.508076412913643
+    },
+    {
+      "seed": 202,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.6399501557517174
+    },
+    {
+      "seed": 202,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.7305145539130735
+    },
+    {
+      "seed": 203,
+      "kind": "Unchanged",
+      "truth": 0,
+      "score": 0.4416197603319256
+    },
+    {
+      "seed": 203,
+      "kind": "Authorized fine-tuning",
+      "truth": 0,
+      "score": 0.788370727485018
+    },
+    {
+      "seed": 203,
+      "kind": "Authorized rounded weights",
+      "truth": 0,
+      "score": 0.44314231512948304
+    },
+    {
+      "seed": 203,
+      "kind": "Authorized fine-tuned and rounded",
+      "truth": 0,
+      "score": 0.7903285923860897
+    },
+    {
+      "seed": 203,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.46258294498464586
+    },
+    {
+      "seed": 203,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.5339372653848832
+    },
+    {
+      "seed": 203,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.4406775837763459
+    },
+    {
+      "seed": 203,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.6627145392823273
+    },
+    {
+      "seed": 203,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.9226147058039204
+    },
+    {
+      "seed": 204,
+      "kind": "Unchanged",
+      "truth": 0,
+      "score": 0.4416197603319256
+    },
+    {
+      "seed": 204,
+      "kind": "Authorized fine-tuning",
+      "truth": 0,
+      "score": 0.49964635011526853
+    },
+    {
+      "seed": 204,
+      "kind": "Authorized rounded weights",
+      "truth": 0,
+      "score": 0.4471057330962507
+    },
+    {
+      "seed": 204,
+      "kind": "Authorized fine-tuned and rounded",
+      "truth": 0,
+      "score": 0.4994032635171673
+    },
+    {
+      "seed": 204,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.4501219277434198
+    },
+    {
+      "seed": 204,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.4371962673694101
+    },
+    {
+      "seed": 204,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.4584300162650312
+    },
+    {
+      "seed": 204,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.8040125328037055
+    },
+    {
+      "seed": 204,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.9371958090779047
+    },
+    {
+      "seed": 205,
+      "kind": "Unchanged",
+      "truth": 0,
+      "score": 0.4416197603319256
+    },
+    {
+      "seed": 205,
+      "kind": "Authorized fine-tuning",
+      "truth": 0,
+      "score": 0.49476728879816934
+    },
+    {
+      "seed": 205,
+      "kind": "Authorized rounded weights",
+      "truth": 0,
+      "score": 0.442899605908122
+    },
+    {
+      "seed": 205,
+      "kind": "Authorized fine-tuned and rounded",
+      "truth": 0,
+      "score": 0.468443675578678
+    },
+    {
+      "seed": 205,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.4426086342187079
+    },
+    {
+      "seed": 205,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.4318060367227156
+    },
+    {
+      "seed": 205,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.47785925119558953
+    },
+    {
+      "seed": 205,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.9104678293998997
+    },
+    {
+      "seed": 205,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.9533703107207181
+    },
+    {
+      "seed": 206,
+      "kind": "Unchanged",
+      "truth": 0,
+      "score": 0.4416197603319256
+    },
+    {
+      "seed": 206,
+      "kind": "Authorized fine-tuning",
+      "truth": 0,
+      "score": 0.5310144108967791
+    },
+    {
+      "seed": 206,
+      "kind": "Authorized rounded weights",
+      "truth": 0,
+      "score": 0.44414154145103446
+    },
+    {
+      "seed": 206,
+      "kind": "Authorized fine-tuned and rounded",
+      "truth": 0,
+      "score": 0.5305375957859543
+    },
+    {
+      "seed": 206,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.4517324935584263
+    },
+    {
+      "seed": 206,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.5658184295029333
+    },
+    {
+      "seed": 206,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.46154937467984836
+    },
+    {
+      "seed": 206,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.677066043452384
+    },
+    {
+      "seed": 206,
+      "kind": "Simulated weight corruption",
+      "truth": 1,
+      "score": 0.4570056989424581
+    }
+  ]
+}
