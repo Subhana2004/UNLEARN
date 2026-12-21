@@ -1,0 +1,149 @@
+{
+  "counts": {
+    "train": {
+      "examples": 531,
+      "models": 20
+    },
+    "validation": {
+      "examples": 214,
+      "models": 8
+    },
+    "test": {
+      "examples": 483,
+      "models": 10
+    }
+  },
+  "selected": "Random forest",
+  "models": {
+    "Random forest": {
+      "validation": {
+        "auc": 1.0,
+        "ap": 0.9999999999999999,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 150,
+        "fp": 0,
+        "fn": 0,
+        "tn": 64,
+        "threshold": 0.5932922612571755
+      },
+      "test": {
+        "auc": 0.9768300248138958,
+        "ap": 0.995242554939831,
+        "precision": 0.9941860465116279,
+        "recall": 0.8486352357320099,
+        "f1": 0.9156626506024096,
+        "fpr": 0.025,
+        "tp": 342,
+        "fp": 2,
+        "fn": 61,
+        "tn": 78,
+        "threshold": 0.5932922612571755
+      },
+      "unseen_recall": 0.726027397260274
+    },
+    "Gradient boosting": {
+      "validation": {
+        "auc": 0.9991666666666666,
+        "ap": 0.9996544025698388,
+        "precision": 1.0,
+        "recall": 0.98,
+        "f1": 0.98989898989899,
+        "fpr": 0.0,
+        "tp": 147,
+        "fp": 0,
+        "fn": 3,
+        "tn": 64,
+        "threshold": 0.820704233036378
+      },
+      "test": {
+        "auc": 0.9361042183622829,
+        "ap": 0.9875120069723438,
+        "precision": 0.9935064935064936,
+        "recall": 0.7593052109181141,
+        "f1": 0.8607594936708861,
+        "fpr": 0.025,
+        "tp": 306,
+        "fp": 2,
+        "fn": 97,
+        "tn": 78,
+        "threshold": 0.820704233036378
+      },
+      "unseen_recall": 0.5753424657534246
+    }
+  },
+  "layer_metrics": [
+    {
+      "auc": 0.9792169713694377,
+      "ap": 0.9832477453083601,
+      "precision": 1.0,
+      "recall": 0.7807692307692308,
+      "f1": 0.8768898488120951,
+      "fpr": 0.0,
+      "tp": 203,
+      "fp": 0,
+      "fn": 57,
+      "tn": 223,
+      "threshold": 0.4253058862433862
+    },
+    {
+      "auc": 0.9750128888125108,
+      "ap": 0.9816336291918063,
+      "precision": 0.9708333333333333,
+      "recall": 0.9209486166007905,
+      "f1": 0.9452332657200812,
+      "fpr": 0.030434782608695653,
+      "tp": 233,
+      "fp": 7,
+      "fn": 20,
+      "tn": 223,
+      "threshold": 0.44790480604161487
+    }
+  ],
+  "ood_examples": 219,
+  "ood_by_family": {
+    "mixed scale": {
+      "n": 20,
+      "recall": 0.05
+    },
+    "mixed sparse": {
+      "n": 20,
+      "recall": 0.75
+    },
+    "scale": {
+      "n": 90,
+      "recall": 0.6777777777777778
+    },
+    "sparse": {
+      "n": 89,
+      "recall": 0.9213483146067416
+    }
+  },
+  "synthetic_to_real_transfer": {
+    "test": {
+      "auc": 0.8963864764267989,
+      "ap": 0.9765917201183126,
+      "precision": 0.934010152284264,
+      "recall": 0.913151364764268,
+      "f1": 0.9234629861982434,
+      "fpr": 0.325,
+      "tp": 368,
+      "fp": 26,
+      "fn": 35,
+      "tn": 54,
+      "threshold": 0.8311441040826456
+    },
+    "unseen_recall": 0.867579908675799
+  },
+  "dataset": {
+    "name": "scikit-learn handwritten digits, classes 3 and 8",
+    "examples": 357,
+    "train": 213,
+    "probe": 72,
+    "test": 72,
+    "architecture": "64-12-1 tanh",
+    "clean_test_accuracy_mean": 0.9888888888888889
+  }
+}
