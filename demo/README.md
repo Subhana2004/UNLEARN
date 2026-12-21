@@ -36,3 +36,6 @@ The integrity tab now compares the earlier detector with a validation-selected G
 
 ## Phase 10 — Advanced poisoning ranking
 The security lab now uses a validation-selected random forest combining cross-fitted loss, gradient/influence, independent auxiliary neural and logistic predictions, nearest-neighbor evidence and hidden-activation clustering. User controls deletion; the score is not a calibrated probability or a threat verdict. The simulation menu offers random or ambiguous label errors. The recovery details report Hessian builds as work proxies. [Phase 10 benchmark and limitations](../phase10/README.md).
+
+## Phase 11 — Intrusion-detection pilot
+The Research tab includes results from the offline UNSW-NB15 pilot with simulated label errors. The live Security lab is unchanged. See [protocol and results](../phase11/README.md) for the sample, false removals, poor IDS false-alarm rate, recovery results and limitations.
