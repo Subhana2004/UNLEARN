@@ -128,3 +128,6 @@ bars('speedBars',[['Full retraining',9.286,'9.29 ms',true],['Warm-start',8.215,'
 bars('privacyBars',[['Unchanged',.6734,'0.673',true],['Retrain · final only',.5048,'0.505',true],['Adaptive · final only',.5048,'0.505',false],['Adaptive · two releases',.7209,'0.721',false]],1);
 new ResizeObserver(draw).observe(canvas);
 initialize();
+
+document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();tab('workbench')});
+for(const id of ['labTab','auditTab','researchTab','workbenchTab'])$(id).addEventListener('click',()=>{document.querySelector('.nav-more').open=false});

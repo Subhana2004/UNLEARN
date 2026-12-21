@@ -3,9 +3,9 @@
 <meta name="description" content="An interactive research demonstration of sequential machine unlearning and empirical privacy evaluation.">
 <title>UNLEARN — Machine unlearning lab</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header class="top"><a class="brand" href="#" aria-label="UNLEARN home"><span class="mark">U</span><span>UNLEARN<small>Machine unlearning lab</small></span></a><nav aria-label="Main navigation"><button id="labTab" class="tab active" aria-selected="true">Experiment</button><button id="workbenchTab" class="tab" aria-selected="false">AI security lab</button><button id="auditTab" class="tab" aria-selected="false">Security audit</button><button id="researchTab" class="tab" aria-selected="false">Research results</button><a class="repo" href="https://github.com/Subhana2004/UNLEARN" target="_blank" rel="noreferrer">GitHub ↗</a></nav></header>
+<header class="top"><a class="brand" href="#" aria-label="UNLEARN home"><span class="mark">U</span><span>UNLEARN<small>AI security lab</small></span></a><nav aria-label="Main navigation"><button id="workbenchTab" class="tab active" aria-selected="true">Security lab</button><button id="researchTab" class="tab" aria-selected="false">Research</button><details class="nav-more"><summary>More</summary><div class="nav-menu"><button id="labTab" class="tab" aria-selected="false">Classic experiment</button><button id="auditTab" class="tab" aria-selected="false">Classic audit</button><a href="https://github.com/Subhana2004/UNLEARN" target="_blank" rel="noreferrer">GitHub ↗</a></div></details></nav></header>
 <main>
-<section id="lab">
+<section id="lab" hidden>
  <div class="intro"><div><p class="eyebrow">INTERACTIVE EXPERIMENT</p><h1>Making AI forget.</h1><p>Delete training records, update the model and compare how closely it matches training from scratch.</p></div><div class="intro-actions"><button class="secondary" id="verifyShortcut">Verify deletion</button><button class="secondary" id="reset">Reset experiment</button></div></div>
  <div class="metrics">
  <div class="metric"><span>Training records</span><strong id="retained">120</strong><small id="retainedSub">of 120 original records</small></div>
@@ -34,22 +34,39 @@
  <div class="result-note" id="boundNote">Prediction agreement is not a privacy guarantee. Update times depend on your browser.</div></article>
  <article class="panel results"><div class="panel-head"><div><h2>Deletion history</h2><p>Follow the effect of successive deletion requests.</p></div><button class="secondary" id="export" disabled>Export CSV</button></div><div class="table-scroll"><table><thead><tr><th>Round</th><th>New deletions</th><th>Total deleted</th><th>Adaptive accuracy</th><th>Adaptive mean gap</th><th>Single-step mean gap</th></tr></thead><tbody id="history"><tr><td colspan="6" class="empty">Your deletion history will appear here.</td></tr></tbody></table></div></article>
 </section>
-<section id="workbench" hidden>
- <div class="intro"><div><h1>AI security lab</h1><p>Train a binary classifier, investigate suspicious records, repair the model and evaluate membership leakage.</p></div></div>
- <article class="panel results"><h2>Training dataset</h2><p>CSV: 100–2,500 rows, 1–20 numeric features, final column named label (0 or 1). Use public or synthetic data only. The file is processed in this browser, not uploaded to a server.</p>
- <div class="lookup"><button class="secondary" id="wbSample">Load synthetic example</button><label for="wbFile">Choose CSV</label><input type="file" id="wbFile" accept=".csv,text/csv"><button class="secondary" id="wbClear">Clear session</button></div>
- <div class="note" id="wbStatus" role="status">Load a dataset to begin. No dataset-quality analysis is performed.</div></article>
+<section id="workbench">
+ <div class="wb-heading"><h1>Secure your AI model.</h1><p>Find potentially harmful training records, remove their influence and verify the result.</p></div>
+ <ol class="wb-steps" aria-label="Workflow progress"><li id="wbStep1" aria-current="step"><span>1</span> Dataset</li><li id="wbStep2"><span>2</span> Scan &amp; select</li><li id="wbStep3"><span>3</span> Verify results</li></ol>
+ <div class="wb-shell">
+ <article id="wbLoadCard" class="panel wb-card"><h2>Choose a dataset</h2><p>Start with an example or train a model on your own CSV.</p>
+ <div class="wb-choices"><div class="wb-choice"><span class="wb-choice-icon" aria-hidden="true">⚗</span><h3>Try a sample attack</h3><p>800 synthetic records. Some training labels are deliberately corrupted so you can test recovery.</p><button class="primary" id="wbSample">Try sample attack</button></div><div class="wb-choice"><span class="wb-choice-icon" aria-hidden="true">↑</span><h3>Use your own dataset</h3><p>Select a numeric CSV to train and test a binary classification model.</p><label class="secondary file-button" for="wbFile">Choose CSV file</label><input type="file" id="wbFile" accept=".csv,text/csv"><details class="wb-details"><summary>CSV format</summary><p>100–2,500 rows, 1–20 numeric features, final column named <code>label</code> with values 0 or 1. Use public or synthetic data only.</p><pre>x1,x2,label
+0.3,0.8,1
+0.2,-0.5,0</pre><button class="secondary" id="wbCleanSample">Load clean sample instead</button></details></div></div>
+ <div class="note" id="wbStatus" role="status">Files are processed in your browser, not uploaded to a server.</div></article>
  <div id="wbSession" hidden>
- <div class="metrics recovery-metrics" id="wbMetrics"></div>
- <article class="panel results"><h2>Controlled label corruption</h2><p>Optional sandbox: flip randomly selected training labels. The scorer never receives the simulated corruption IDs. This resets previous deletion rounds.</p>
- <div class="lookup"><label for="wbPoison">Corruption percentage</label><input type="number" id="wbPoison" min="5" max="30" value="20"><button class="secondary" id="wbSim">Simulate corruption</button></div></article>
- <article class="panel results"><div class="panel-head"><div><h2>Model-based threat assessment</h2><p>Five-fold out-of-sample models rank records by curvature-adjusted prediction gradient. High influence is a review signal, not proof of poisoning.</p></div><button class="primary" id="wbScan">Scan model</button></div>
- <div class="lookup"><label for="wbBudget">Review budget (records)</label><input type="number" id="wbBudget" min="1" max="100" value="12"><button class="secondary" id="wbSelect" disabled>Select highest scores</button><label for="wbId">Record ID</label><input type="number" id="wbId" min="1" value="1"><button class="secondary" id="wbAdd">Toggle ID</button></div>
- <div class="note" id="wbScanNote">Run a scan or manually select a training ID. You decide which records to remove.</div>
- <div class="table-scroll audit-table"><table><thead><tr><th>Review</th><th>Record ID</th><th>Influence score</th><th>Cross-fit log loss</th></tr></thead><tbody id="wbScores"></tbody></table></div>
- <div class="lookup"><button class="primary" id="wbRepair" disabled>Unlearn selected records</button><button class="secondary" id="wbDeselect">Clear selection</button><span id="wbSelected">0 selected</span></div></article>
- <article class="panel results"><h2>Recovery and deletion verification</h2><p>Warm-start adaptive correction compared against an independent retrain on retained records; the test split is never used for fitting.</p><div id="wbRecovery" class="metrics recovery-metrics"></div><div class="note" id="wbAudit">No deletion requests. Original copies are retained for the experiment.</div><div class="lookup"><button class="secondary" id="wbReport" disabled>Export audit JSON</button></div></article>
- <article class="panel results"><h2>Learned membership inference</h2><p>A logistic attack classifier is trained on predictions from eight shadow models using a separate auxiliary split. It tests previously included records against held-out records.</p><div class="metrics recovery-metrics" id="wbPrivacy"></div><div class="note" id="wbPrivacyNote">Complete a deletion request to evaluate the learned attack. AUC near 0.5 is chance ranking; values far below 0.5 also indicate separability if scores are reversed. Corrupted labels and selected removal groups confound this test. It is not proof of privacy.</div></article>
+ <div class="wb-dataset-strip"><div><strong id="wbDatasetName">Dataset</strong><p id="wbDatasetInfo"></p></div><button class="secondary" id="wbClear">Start over</button></div>
+ <div id="wbScanStage">
+ <article class="panel wb-card"><div class="wb-panel-head"><div><h2>Find suspicious records</h2><p>UNLEARN analyzes how each record affects the model. A high score means review is recommended, not that a record is proven malicious.</p></div><button class="primary" id="wbScan">Scan model</button></div>
+ <div class="metrics wb-overview" id="wbMetrics"></div>
+ <details class="wb-details" id="wbSimulation"><summary>Optional: simulate a different attack</summary><p>Flip a random set of training labels. This restarts the current experiment (including all deletion rounds).</p><div class="lookup"><label for="wbPoison">Corruption percentage</label><input type="number" id="wbPoison" min="5" max="30" value="20"><button class="secondary" id="wbSim">Simulate corruption</button></div></details>
+ <div class="note" id="wbScanNote" role="status"></div>
+ <div id="wbReview" hidden>
+ <div class="wb-review-head"><div><h3>Choose which records to remove</h3><p>Review the highest scores or select specific IDs. Nothing is removed until you confirm.</p></div></div>
+ <div class="lookup"><label for="wbBudget">Number of highest-ranked records</label><input type="number" id="wbBudget" min="1" max="100" value="12"><button class="secondary" id="wbSelect" disabled>Select top records</button></div>
+ <div class="table-scroll audit-table"><table><thead><tr><th>Select</th><th>Record ID</th><th title="Model-derived influence score">Suspicion score</th><th class="wb-technical" title="Prediction error on held-out fold">Prediction loss</th></tr></thead><tbody id="wbScores"></tbody></table></div>
+ </div>
+ <details class="wb-details" id="wbManual"><summary>Already know a record ID?</summary><div class="lookup"><label for="wbId">Record ID</label><input type="number" id="wbId" min="1" value="1"><button class="secondary" id="wbAdd">Toggle ID</button></div></details>
+ <div class="wb-actions"><div><strong id="wbSelected">0 selected</strong><button class="text-btn" id="wbDeselect">Clear selection</button></div><button class="primary" id="wbRepair" disabled>Remove &amp; unlearn</button></div></article></div>
+ <div id="wbResultsStage" hidden>
+ <article class="panel wb-card"><div class="wb-panel-head"><div><h2>Recovery results</h2><p id="wbResultSummary" role="status"></p></div><button class="secondary" id="wbReport" disabled>Download report</button></div>
+ <div class="metrics wb-result-metrics" id="wbRecovery"></div>
+ <div class="wb-outcome" id="wbDetection" hidden></div>
+ <div class="wb-outcome"><h3>Privacy check</h3><p id="wbPrivacySummary"></p></div>
+ <div class="wb-outcome"><h3>Data deletion</h3><p>Selected IDs are checked against the active training set. Original and audit copies remain in memory; this is not permanent erasure.</p></div>
+ <details class="wb-details"><summary>View excluded record IDs and audit details</summary><div class="note" id="wbAudit"></div></details>
+ <details class="wb-details"><summary>Advanced model and privacy metrics</summary><p>Compare the updated model with fresh retraining. The membership test uses eight shadow models; separability near 0.5 indicates chance ranking, not proof of privacy. Selection bias and corrupted labels can confound these results.</p><div class="metrics recovery-metrics" id="wbTechnical"></div><div class="metrics recovery-metrics" id="wbPrivacy"></div></details>
+ <div class="wb-actions"><button class="secondary" id="wbAgain">Scan remaining records</button><button class="secondary" id="wbResultReset">Start a new experiment</button></div></article></div>
+ </div>
  </div></section>
 <section id="security" hidden>
  <div class="intro"><div><h1>Security audit</h1><p>Verify data removal, compare the model with an independent retrain, and explore observable membership risk.</p></div><button class="secondary" id="auditRefresh">Re-run record checks</button></div>
