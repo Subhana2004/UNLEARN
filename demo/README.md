@@ -30,3 +30,6 @@ The Model integrity tab creates a local trusted neural checkpoint, verifies cano
 
 ## Advanced model integrity (Phase 9.1)
 The browser now runs a pretrained random forest on prediction, activation and parameter comparisons, plus two learned layer-evidence scores. Validation selected the random forest; on 368 held-out synthetic checkpoint comparisons it achieved ROC-AUC .972 and F1 .930. Unseen-fault recall remains limited (56.25%). See [the benchmark and limitations](../phase9_1/README.md).
+
+## Phases 9.2–9.4
+The integrity tab now compares the earlier detector with a validation-selected Gradient Boosting detector, and offers user-initiated selective block rollback with learned layer evidence. Try either mixed-damage example to see success or failure. See [generalization stress test](../phase9_2/README.md), [selective repair](../phase9_3/README.md), and [real-data evaluation](../phase9_4/README.md); the latter runs offline on handwritten digits models, not in the browser. Generalization and selective repair remain incomplete.
