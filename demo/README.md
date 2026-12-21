@@ -39,3 +39,6 @@ The security lab now uses a validation-selected random forest combining cross-fi
 
 ## Phase 11 — Intrusion-detection pilot
 The Research tab includes results from the offline UNSW-NB15 pilot with simulated label errors. The live Security lab is unchanged. See [protocol and results](../phase11/README.md) for the sample, false removals, poor IDS false-alarm rate, recovery results and limitations.
+
+## Phase 11.1 — Cross-dataset transfer
+The Research tab adds the frozen Phase 10 detector's results on a sampled CIC-IDS2017 DDoS capture, including the increased intrusion false-alarm rate and false removals. The classifier is fitted on target data; only the poisoning detector is transferred unchanged. [Reproduction and limitations](../phase11_1/README.md).
