@@ -48,3 +48,6 @@ The scan shows likely poisoned, uncertain and likely clean review categories fro
 
 ## Phase 11.3 — Experimental feature-corruption scan
 A separate scan ranks suspect measurement changes using contextual reconstruction and neighborhood evidence. It is uncalibrated and disables bulk selection; the default selective scanner remains unchanged. See [paired synthetic and network pilot benchmarks](../phase11_3/README.md).
+
+## Phase 12 — Signed security audit reports
+All three security labs export digitally signed JSON reports. Verify the report in the Security lab using a signer fingerprint saved separately when the report was issued. The signer key is local and ephemeral; a valid signature without an independently trusted fingerprint does not authenticate the signer. See [verification protocol and limitations](../phase12/README.md).

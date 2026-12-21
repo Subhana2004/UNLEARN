@@ -19,7 +19,10 @@ Can a residual-triggered adaptive update preserve prediction fidelity to full re
 - [Phase 7](phase7/README.md): custom numeric CSV training, model-based poisoning assessment, sequential model repair, record exclusion audit, and learned membership inference using eight shadow models.
 - [Phase 8](phase8/README.md): neural-network activation clustering, learned reference disagreement, selected-cluster repair, controlled synthetic evaluation over five seeds and clean negative control.
 - [Phase 9](phase9/README.md): model checkpoint fingerprint comparison, learned behavioural tampering assessment, verified local rollback and evaluation on disjoint model seeds.
-- Next: stronger poisoning detection, real cybersecurity benchmarks, tamper-evident reports.
+- [Phases 9.1–9.4](phase9_1/README.md): stronger learned model tampering assessment, generalization, selective rollback and offline real-data evaluation.
+- [Phase 10](phase10/README.md): learned poisoning detection and targeted recovery.
+- [Phases 11–11.3](phase11_3/README.md): UNSW-NB15 and CIC-IDS2017 pilot benchmarks, selective review and experimental contextual measurement-corruption detection.
+- [Phase 12](phase12/README.md): ECDSA-signed security reports and independent fingerprint-based verification. Signatures protect report integrity, not the truth of the underlying claims.
 
 ### Phase 3 benchmark
 
@@ -83,3 +86,4 @@ The checked-in CSVs contain the measured results of the original runs. Timing wi
 - [Error Accumulation in Second-Order Sequential Machine Unlearning](https://arxiv.org/abs/2611.03445), 2026 preprint.
 
 **Status:** exploratory research prototype, not certified removal, proof of privacy, or a claim of novel theory. See experiment-specific limitations before interpreting the results.
+
