@@ -1,0 +1,111 @@
+{
+  "repo": "Sambhram-Gaonkar/IDNResearch",
+  "ref": "main",
+  "selection": "One 100-row contiguous block, uniform offset within each equal-sized ordered stratum; deterministic seed 20261221; fixed before seeing labels.",
+  "splits": {
+    "train": {
+      "n": 175341,
+      "k": 12,
+      "path": "data/UNSW_NB15_training-set.csv",
+      "sha": "35b624e416c02f8ab5baa649b317ad9c8f9961fe",
+      "blocks": [
+        [
+          7569,
+          7668
+        ],
+        [
+          19113,
+          19212
+        ],
+        [
+          35696,
+          35795
+        ],
+        [
+          50196,
+          50295
+        ],
+        [
+          66020,
+          66119
+        ],
+        [
+          83856,
+          83955
+        ],
+        [
+          100935,
+          101034
+        ],
+        [
+          106181,
+          106280
+        ],
+        [
+          120552,
+          120651
+        ],
+        [
+          134492,
+          134591
+        ],
+        [
+          152377,
+          152476
+        ],
+        [
+          167297,
+          167396
+        ]
+      ]
+    },
+    "test": {
+      "n": 82332,
+      "k": 10,
+      "path": "data/UNSW_NB15_testing-set.csv",
+      "sha": "928975eafe38c3c236df957ef7cf75dcd01831a1",
+      "blocks": [
+        [
+          317,
+          416
+        ],
+        [
+          8960,
+          9059
+        ],
+        [
+          19063,
+          19162
+        ],
+        [
+          31699,
+          31798
+        ],
+        [
+          33339,
+          33438
+        ],
+        [
+          42658,
+          42757
+        ],
+        [
+          50265,
+          50364
+        ],
+        [
+          65369,
+          65468
+        ],
+        [
+          71133,
+          71232
+        ],
+        [
+          82212,
+          82311
+        ]
+      ]
+    }
+  }
+}
