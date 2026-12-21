@@ -51,3 +51,6 @@ A separate scan ranks suspect measurement changes using contextual reconstructio
 
 ## Phase 12 — Signed security audit reports
 All three security labs export digitally signed JSON reports. Verify the report in the Security lab using a signer fingerprint saved separately when the report was issued. The signer key is local and ephemeral; a valid signature without an independently trusted fingerprint does not authenticate the signer. See [verification protocol and limitations](../phase12/README.md).
+
+## Phase 13 — Learned membership inference
+The Research tab compares held-out learned attack AUCs for original, unlearned and freshly retrained classifiers, including an observer with access to both model releases. The displayed benchmark uses label-matched randomized probes, disjoint shadow/calibration/target partitions and two synthetic regimes plus a handwritten-digits pilot. It is an offline benchmark; the interactive workbench's exploratory privacy score is unchanged. See [protocol, raw results and limitations](../phase13/README.md).

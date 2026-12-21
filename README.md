@@ -23,6 +23,7 @@ Can a residual-triggered adaptive update preserve prediction fidelity to full re
 - [Phase 10](phase10/README.md): learned poisoning detection and targeted recovery.
 - [Phases 11–11.3](phase11_3/README.md): UNSW-NB15 and CIC-IDS2017 pilot benchmarks, selective review and experimental contextual measurement-corruption detection.
 - [Phase 12](phase12/README.md): ECDSA-signed security reports and independent fingerprint-based verification. Signatures protect report integrity, not the truth of the underlying claims.
+- [Phase 13](phase13/README.md): learned membership inference on randomized matched probes with separate shadow training, validation, threshold calibration and target testing; two synthetic regimes and a real handwritten-digits pilot. History leakage remains even after fresh retraining.
 
 ### Phase 3 benchmark
 
@@ -66,6 +67,8 @@ python phase1/experiment.py --output phase1/results.csv
 python phase3/benchmark.py --output phase3/benchmark.csv
 python phase4/curvature_benchmark.py --output phase4/curvature.csv
 python phase5/privacy_audit.py --output phase5/audit.csv --summary phase5/summary.csv
+python phase13/evaluate.py
+python -m unittest discover -s phase13 -p 'test_*.py'
 ```
 
 For the browser workbench (Node.js, no dependencies):
