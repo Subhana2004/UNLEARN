@@ -45,3 +45,6 @@ The Research tab adds the frozen Phase 10 detector's results on a sampled CIC-ID
 
 ## Phase 11.2 — Selective review
 The scan shows likely poisoned, uncertain and likely clean review categories from independent synthetic calibration. Bulk selection only selects likely-poisoned records; users confirm any removal. Test false flags fell but calibration Brier score worsened and recall declined on synthetic and UNSW. [Results and limitations](../phase11_2/README.md).
+
+## Phase 11.3 — Experimental feature-corruption scan
+A separate scan ranks suspect measurement changes using contextual reconstruction and neighborhood evidence. It is uncalibrated and disables bulk selection; the default selective scanner remains unchanged. See [paired synthetic and network pilot benchmarks](../phase11_3/README.md).
